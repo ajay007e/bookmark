@@ -1,19 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'background/background_worker.dart';
-import 'background/notifications.dart';
-import 'data/app_database.dart';
-import 'data/reading_queries.dart';
-import 'providers.dart';
-import 'reading/reading_session_provider.dart';
-import 'router.dart';
-import 'settings/accent_provider.dart';
-import 'settings/theme_provider.dart';
-import 'ui/check_in_dialog.dart';
-import 'ui/series_actions.dart' show confirmDialog;
-import 'ui/session_actions.dart';
-import 'ui/widgets/progress_sheet.dart';
+import 'services/background/background_worker.dart';
+import 'services/notifications/notifications.dart';
+import 'data/database/app_database.dart';
+import 'data/queries/reading_queries.dart';
+import 'providers/app_providers.dart';
+import 'providers/reading/reading_session_provider.dart';
+import 'app/router.dart';
+import 'providers/settings/accent_provider.dart';
+import 'providers/settings/theme_provider.dart';
+import 'ui/widgets/reading/check_in_dialog.dart';
+import 'ui/actions/series_actions.dart' show confirmDialog;
+import 'ui/actions/session_actions.dart';
+import 'ui/widgets/reading/progress_sheet.dart';
 
 WidgetRef? _appRef;
 
