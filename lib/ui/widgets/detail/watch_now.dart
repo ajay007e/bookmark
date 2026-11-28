@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../../../models/detail_info.dart';
+import '../../../models/detail/watch_options.dart';
+import '../../../config/regions.dart';
 import '../../../providers/settings/region_provider.dart';
 
 /// "Watch now": where it can be streamed, rented or bought in the chosen region.

@@ -1,10 +1,8 @@
 import 'package:drift/drift.dart';
 
-enum MediaType { movie, series, book }
+import '../../models/enums.dart';
 
-enum Status { want, inProgress, done, dropped }
-
-enum ProgressUnit { pages, percent }
+export '../../models/enums.dart';
 
 class MediaItems extends Table {
   IntColumn get id => integer().autoIncrement()();

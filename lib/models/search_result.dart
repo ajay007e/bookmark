@@ -1,4 +1,4 @@
-import '../data/database/app_database.dart';
+import 'enums.dart';
 
 /// One search hit from TMDB (movie, series) or Open Library (book).
 class SearchResult {
@@ -24,38 +24,5 @@ class SearchResult {
   final int? pageCount;
   final String genres;
 
-  String get subtitle => [
-    if (year != null) '$year',
-    if (author != null) author!,
-  ].join(' · ');
-}
-
-class EpisodeInfo {
-  const EpisodeInfo({
-    required this.season,
-    required this.number,
-    this.title,
-    this.airDate,
-    this.runtime,
-  });
-
-  final int season;
-  final int number;
-  final String? title;
-  final DateTime? airDate;
-  final int? runtime; // minutes
-}
-
-class SeriesDetails {
-  const SeriesDetails({
-    required this.genres,
-    required this.episodes,
-    this.runtime,
-    this.ongoing,
-  });
-
-  final String genres;
-  final List<EpisodeInfo> episodes;
-  final int? runtime; // typical episode length, minutes
-  final bool? ongoing; // null = unknown
+  String get subtitle => [if (year != null) '$year', ?author].join(' · ');
 }

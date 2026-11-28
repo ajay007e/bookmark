@@ -1,6 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../models/detail_info.dart';
+import '../models/detail/book_info.dart';
+import '../models/detail/movie_info.dart';
+import '../models/detail/season_detail.dart';
+import '../models/detail/series_info.dart';
 import '../data/api/open_library_client.dart';
 import '../models/search_result.dart';
 import '../data/api/tmdb_client.dart';

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../models/detail_info.dart';
+import '../../../models/detail/season_info.dart';
 import '../../../data/database/app_database.dart';
 import '../../actions/series_actions.dart';
 import '../common/poster_card.dart';

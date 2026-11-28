@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../models/detail_info.dart';
+import '../../../models/detail/book_info.dart';
 import '../../../models/search_result.dart';
 import '../../../data/database/app_database.dart';
 import '../../../providers/app_providers.dart';

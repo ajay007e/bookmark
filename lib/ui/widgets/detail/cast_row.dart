@@ -1,7 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
-import '../../../models/detail_info.dart';
+import '../../../models/detail/cast_member.dart';
 
 /// Horizontal list of round cast photos with name and character.
 /// As tall as its content, so there is no empty space under it.

@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../models/reading_settings.dart';
+import '../../services/preferences/reading_settings_store.dart';
 
 class ReadingSettingsNotifier extends AsyncNotifier<ReadingSettings> {
   @override

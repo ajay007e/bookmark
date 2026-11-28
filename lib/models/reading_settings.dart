@@ -1,13 +1,17 @@
-import 'package:shared_preferences/shared_preferences.dart';
-
+/// Choices for how often a reading session checks in, in minutes.
 const checkInChoices = [5, 10, 15, 20, 30, 45, 60];
+
+/// Choices for how long there is to answer a check-in, in minutes.
 const answerChoices = [1, 2, 3, 5];
 
-const _checkInKey = 'readingCheckInMinutes';
-const _answerKey = 'readingAnswerMinutes';
-
 class ReadingSettings {
-  const ReadingSettings({this.checkInMinutes = 15, this.answerMinutes = 2});
+  const ReadingSettings({
+    this.checkInMinutes = defaultCheckInMinutes,
+    this.answerMinutes = defaultAnswerMinutes,
+  });
+
+  static const defaultCheckInMinutes = 15;
+  static const defaultAnswerMinutes = 2;
 
   final int checkInMinutes;
   final int answerMinutes;
@@ -17,25 +21,4 @@ class ReadingSettings {
         checkInMinutes: checkInMinutes ?? this.checkInMinutes,
         answerMinutes: answerMinutes ?? this.answerMinutes,
       );
-}
-
-String minutesLabel(int minutes) {
-  if (minutes == 60) return '1 hour';
-  return minutes == 1 ? '1 minute' : '$minutes minutes';
-}
-
-Future<ReadingSettings> loadReadingSettings() async {
-  final prefs = SharedPreferencesAsync();
-  final checkIn = await prefs.getInt(_checkInKey);
-  final answer = await prefs.getInt(_answerKey);
-  return ReadingSettings(
-    checkInMinutes: checkInChoices.contains(checkIn) ? checkIn! : 15,
-    answerMinutes: answerChoices.contains(answer) ? answer! : 2,
-  );
-}
-
-Future<void> saveReadingSettings(ReadingSettings s) async {
-  final prefs = SharedPreferencesAsync();
-  await prefs.setInt(_checkInKey, s.checkInMinutes);
-  await prefs.setInt(_answerKey, s.answerMinutes);
 }

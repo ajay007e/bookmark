@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 
 import '../database/app_database.dart';
-import '../../models/detail_info.dart';
+import '../../models/detail/book_info.dart';
 import '../../models/search_result.dart';
 
 class OpenLibraryClient {

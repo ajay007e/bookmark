@@ -13,3 +13,9 @@ String formatMinutes(int minutes) {
   if (h == 0) return '${m}m';
   return m == 0 ? '${h}h' : '${h}h ${m}m';
 }
+
+/// A setting choice, for example "1 minute", "15 minutes" or "1 hour".
+String minutesLabel(int minutes) {
+  if (minutes == 60) return '1 hour';
+  return minutes == 1 ? '1 minute' : '$minutes minutes';
+}

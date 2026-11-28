@@ -1,7 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
-import '../../../models/detail_info.dart';
+import '../../../models/detail/season_detail.dart';
 import '../../../data/database/app_database.dart';
 import '../../../core/format.dart';
 import '../../actions/series_actions.dart';

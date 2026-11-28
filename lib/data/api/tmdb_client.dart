@@ -2,8 +2,14 @@ import 'package:dio/dio.dart';
 
 import '../../config/secrets.dart';
 import '../database/app_database.dart';
-import '../../models/detail_info.dart';
+import '../../models/detail/cast_member.dart';
+import '../../models/detail/movie_info.dart';
+import '../../models/detail/season_detail.dart';
+import '../../models/detail/season_info.dart';
+import '../../models/detail/series_info.dart';
+import '../../models/detail/watch_options.dart';
 import '../../models/search_result.dart';
+import '../../models/series_details.dart';
 
 /// Default streaming country. The user's choice (You > Streaming > Region)
 /// is passed to movieInfo and seriesInfo as `region`.

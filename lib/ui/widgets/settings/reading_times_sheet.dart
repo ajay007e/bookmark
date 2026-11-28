@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/format.dart';
 import '../../../models/reading_settings.dart';
 import '../../../providers/settings/reading_settings_provider.dart';
 

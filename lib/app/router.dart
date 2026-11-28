@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../models/search_result.dart';
-import '../models/stats_models.dart';
+import '../models/stats/stats_period.dart';
 import '../ui/pages/genre/genre_page.dart';
 import '../ui/pages/shell/home_shell.dart';
 import '../ui/pages/detail/item_detail_page.dart';

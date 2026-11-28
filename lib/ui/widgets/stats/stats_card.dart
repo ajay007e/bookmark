@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../providers/stats/stats_provider.dart';
+import '../../../core/format.dart';
+import '../../../models/stats/stats_period.dart';
 
 /// Watch time and counts for one period. The pill in the corner opens a
 /// sheet to change the period, tapping the card opens the detailed stats
@@ -172,7 +174,7 @@ class _StatsCardState extends ConsumerState<StatsCard> {
         ),
         const SizedBox(height: 4),
         Text(
-          formatDuration(s.minutes),
+          formatMinutes(s.minutes),
           style: text.displaySmall?.copyWith(
             color: on,
             fontWeight: FontWeight.w900,

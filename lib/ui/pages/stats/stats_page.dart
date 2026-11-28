@@ -4,6 +4,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../data/database/app_database.dart';
 import '../../../providers/app_providers.dart';
 import '../../../providers/stats/stats_provider.dart';
+import '../../../core/format.dart';
+import '../../../models/stats/stats_filter.dart';
+import '../../../models/stats/stats_period.dart';
+import '../../../models/stats/stats_summary.dart';
 import '../../widgets/common/pill_segments.dart';
 
 const _weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -15,7 +19,7 @@ const _months = [
 String _day(DateTime d) =>
     '${_weekdays[d.weekday - 1]} ${d.day} ${_months[d.month - 1]}';
 
-String _time(int minutes) => minutes == 0 ? '-' : formatDuration(minutes);
+String _time(int minutes) => minutes == 0 ? '-' : formatMinutes(minutes);
 
 class StatsScreen extends ConsumerStatefulWidget {
   const StatsScreen({super.key, this.initialPeriod = StatsPeriod.month});
@@ -153,7 +157,7 @@ class _Body extends StatelessWidget {
           _Tile('Reading days', '${s.activeDays}'),
           _Tile('Avg pages per day', s.avgPerDay == 0 ? '-' : '${s.avgPerDay}'),
           if (s.readingMinutes > 0)
-            _Tile('Reading time', formatDuration(s.readingMinutes)),
+            _Tile('Reading time', formatMinutes(s.readingMinutes)),
           _Tile('Current streak', '${s.currentStreak}', note: 'days'),
           _Tile('Longest streak', '${s.longestStreak}', note: 'days'),
           _Tile(
@@ -174,7 +178,7 @@ class _Body extends StatelessWidget {
     final on = scheme.onPrimaryContainer;
     final isBooks = filter == StatsFilter.books;
 
-    final big = isBooks ? '${s.books}' : formatDuration(s.minutes);
+    final big = isBooks ? '${s.books}' : formatMinutes(s.minutes);
     final caption = isBooks
         ? (s.books == 1 ? 'book read' : 'books read')
         : 'watch time';
@@ -262,7 +266,7 @@ class _Body extends StatelessWidget {
                     const SizedBox(height: 12),
                     Text(
                       'Busiest day: ${_day(s.busiestDay!)} · '
-                          '${isBooks ? '${s.busiestValue} pages' : formatDuration(s.busiestValue)}',
+                          '${isBooks ? '${s.busiestValue} pages' : formatMinutes(s.busiestValue)}',
                       style: text.bodySmall,
                     ),
                   ],
@@ -542,14 +546,14 @@ class _SplitBar extends StatelessWidget {
             _Dot(color: scheme.primary),
             const SizedBox(width: 6),
             Text(
-              'Movies ${formatDuration(movieMinutes)} · $moviePct%',
+              'Movies ${formatMinutes(movieMinutes)} · $moviePct%',
               style: text.bodySmall,
             ),
             const Spacer(),
             _Dot(color: scheme.tertiary),
             const SizedBox(width: 6),
             Text(
-              'Series ${formatDuration(seriesMinutes)} · ${100 - moviePct}%',
+              'Series ${formatMinutes(seriesMinutes)} · ${100 - moviePct}%',
               style: text.bodySmall,
             ),
           ],

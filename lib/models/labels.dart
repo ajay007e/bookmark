@@ -1,15 +1,12 @@
-import '../data/database/app_database.dart';
+import 'enums.dart';
 
+/// The text shown for a status, which differs between books and screen titles.
 String statusLabel(MediaType type, Status status) {
   final book = type == MediaType.book;
-  switch (status) {
-    case Status.want:
-      return book ? 'Want to read' : 'Want to watch';
-    case Status.inProgress:
-      return book ? 'Reading' : 'Watching';
-    case Status.done:
-      return book ? 'Read' : 'Watched';
-    case Status.dropped:
-      return 'Did not complete';
-  }
+  return switch (status) {
+    Status.want => book ? 'Want to read' : 'Want to watch',
+    Status.inProgress => book ? 'Reading' : 'Watching',
+    Status.done => book ? 'Read' : 'Watched',
+    Status.dropped => 'Did not complete',
+  };
 }

@@ -2,9 +2,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/queries/stats_queries.dart';
 import '../app_providers.dart';
-import '../../models/stats_models.dart';
+import '../../models/stats/stats_filter.dart';
+import '../../models/stats/stats_period.dart';
+import '../../models/stats/stats_summary.dart';
+import '../../services/stats/stats_calculator.dart';
 
-export '../../models/stats_models.dart';
 
 final statsProvider = StreamProvider.family<WatchStats, StatsPeriod>(
       (ref, period) => ref.watch(databaseProvider).watchStats(period.since),

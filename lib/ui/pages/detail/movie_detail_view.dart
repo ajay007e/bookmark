@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../models/detail_info.dart';
+import '../../../models/detail/cast_member.dart';
+import '../../../models/detail/movie_info.dart';
 import '../../../data/database/app_database.dart';
 import '../../../providers/app_providers.dart';
 import '../../../core/format.dart';

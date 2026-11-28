@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../config/regions.dart';
 import '../../../providers/settings/region_provider.dart';
 
 /// A scrollable list of countries. Tapping one saves it and closes the sheet.
