@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'services/background/background_worker.dart';
-import 'services/notifications/notifications.dart';
+import 'services/background/daily_check_scheduler.dart';
+import 'services/notifications/check_in_notification.dart';
+import 'services/notifications/notification_permissions.dart';
+import 'services/notifications/notification_setup.dart';
 import 'data/database/app_database.dart';
 import 'providers/app_providers.dart';
+import 'models/reading/reading_session.dart';
+import 'models/reading/reading_session_state.dart';
 import 'providers/reading/reading_session_provider.dart';
 import 'app/router.dart';
 import 'providers/settings/accent_provider.dart';

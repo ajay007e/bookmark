@@ -2,7 +2,7 @@ import 'package:drift/drift.dart' show Value;
 
 import '../../models/search_result.dart';
 import '../../models/series_details.dart';
-import '../api/tmdb_client.dart';
+import '../api/tmdb/tmdb_client.dart';
 import '../database/app_database.dart';
 import '../database/episode_status.dart';
 

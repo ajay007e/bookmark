@@ -1,138 +1,33 @@
 import 'dart:async';
-import 'dart:convert';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../services/notifications/notifications.dart';
+import '../../core/time.dart';
 import '../../data/database/app_database.dart';
+import '../../models/reading/pending_update.dart';
+import '../../models/reading/reading_session.dart';
+import '../../models/reading/reading_session_state.dart';
+import '../../services/notifications/check_in_notification.dart';
+import '../../services/notifications/session_notification.dart';
+import '../../services/preferences/reading_session_store.dart';
 import '../app_providers.dart';
 import '../settings/reading_settings_provider.dart';
 
-const _sessionKey = 'readingSession';
-const _pendingKey = 'readingPendingUpdate';
+final readingSessionProvider =
+    NotifierProvider<ReadingSessionNotifier, ReadingSessionState>(
+      ReadingSessionNotifier.new,
+    );
 
-int minutesBetween(DateTime from, DateTime to) =>
-    (to.difference(from).inSeconds / 60).round();
-
-class ReadingSession {
-  const ReadingSession({
-    required this.itemId,
-    required this.title,
-    required this.startedAt,
-    required this.lastConfirmedAt,
-    this.checkInEvery = const Duration(minutes: 15),
-    this.answerWithin = const Duration(minutes: 2),
-  });
-
-  final int itemId;
-  final String title;
-  final DateTime startedAt;
-  final DateTime lastConfirmedAt;
-  final Duration checkInEvery;
-  final Duration answerWithin;
-
-  DateTime get checkInAt => lastConfirmedAt.add(checkInEvery);
-  DateTime get deadline => checkInAt.add(answerWithin);
-
-  ReadingSession confirmedAt(DateTime time) => ReadingSession(
-    itemId: itemId,
-    title: title,
-    startedAt: startedAt,
-    lastConfirmedAt: time,
-    checkInEvery: checkInEvery,
-    answerWithin: answerWithin,
-  );
-
-  String encode() => jsonEncode({
-    'itemId': itemId,
-    'title': title,
-    'startedAt': startedAt.millisecondsSinceEpoch,
-    'lastConfirmedAt': lastConfirmedAt.millisecondsSinceEpoch,
-    'checkInMinutes': checkInEvery.inMinutes,
-    'answerMinutes': answerWithin.inMinutes,
-  });
-
-  static ReadingSession? decode(String? raw) {
-    if (raw == null) return null;
-    try {
-      final m = jsonDecode(raw) as Map<String, dynamic>;
-      return ReadingSession(
-        itemId: m['itemId'] as int,
-        title: m['title'] as String,
-        startedAt: DateTime.fromMillisecondsSinceEpoch(m['startedAt'] as int),
-        lastConfirmedAt:
-        DateTime.fromMillisecondsSinceEpoch(m['lastConfirmedAt'] as int),
-        checkInEvery: Duration(minutes: (m['checkInMinutes'] as int?) ?? 15),
-        answerWithin: Duration(minutes: (m['answerMinutes'] as int?) ?? 2),
-      );
-    } catch (_) {
-      return null;
-    }
-  }
-}
-
-class PendingUpdate {
-  const PendingUpdate({
-    required this.itemId,
-    required this.title,
-    required this.minutes,
-    this.endedAt,
-  });
-
-  final int itemId;
-  final String title;
-  final int minutes;
-  final DateTime? endedAt;
-
-  String encode() => jsonEncode({
-    'itemId': itemId,
-    'title': title,
-    'minutes': minutes,
-    'endedAt': endedAt?.millisecondsSinceEpoch,
-  });
-
-  static PendingUpdate? decode(String? raw) {
-    if (raw == null) return null;
-    try {
-      final m = jsonDecode(raw) as Map<String, dynamic>;
-      final ended = m['endedAt'] as int?;
-      return PendingUpdate(
-        itemId: m['itemId'] as int,
-        title: m['title'] as String,
-        minutes: m['minutes'] as int,
-        endedAt: ended == null
-            ? null
-            : DateTime.fromMillisecondsSinceEpoch(ended),
-      );
-    } catch (_) {
-      return null;
-    }
-  }
-}
-
-class ReadingSessionState {
-  const ReadingSessionState({
-    this.session,
-    this.checkInDue = false,
-    this.pending,
-  });
-
-  final ReadingSession? session;
-  final bool checkInDue;
-  final PendingUpdate? pending;
-}
-
+/// Starts, confirms and stops reading sessions.
 class ReadingSessionNotifier extends Notifier<ReadingSessionState> {
-  final _prefs = SharedPreferencesAsync();
   Timer? _timer;
 
   @override
   ReadingSessionState build() {
     final lifecycle = AppLifecycleListener(onResume: _resync);
     ref.onDispose(() {
-      _timer?.cancel();
+      _stopTimer();
       lifecycle.dispose();
     });
     _load();
@@ -140,33 +35,40 @@ class ReadingSessionNotifier extends Notifier<ReadingSessionState> {
   }
 
   Future<void> _load() async {
-    final saved = ReadingSession.decode(await _prefs.getString(_sessionKey));
-    final pending = PendingUpdate.decode(await _prefs.getString(_pendingKey));
+    final saved = await loadReadingSession();
+    final pending = await loadPendingUpdate();
     state = ReadingSessionState(session: saved, pending: pending);
     if (saved == null) return;
     await _resync();
   }
 
+  /// Puts the notifications back and catches up on a missed check-in.
   Future<void> _resync() async {
     final s = state.session;
     if (s != null) {
-      await showSessionNotification(
-        itemId: s.itemId,
-        title: s.title,
-        startedAt: s.startedAt,
-      );
-      await scheduleCheckIn(
-        title: s.title,
-        at: s.checkInAt,
-        deadline: s.deadline,
-      );
+      await _showTimer(s);
+      await _scheduleNextCheckIn(s);
     }
     await _check();
   }
 
-  void _arm() {
+  Future<void> _showTimer(ReadingSession s) => showSessionNotification(
+    itemId: s.itemId,
+    title: s.title,
+    startedAt: s.startedAt,
+  );
+
+  Future<void> _scheduleNextCheckIn(ReadingSession s) =>
+      scheduleCheckIn(title: s.title, at: s.checkInAt, deadline: s.deadline);
+
+  void _stopTimer() {
     _timer?.cancel();
     _timer = null;
+  }
+
+  /// Sets the in-app timer for the next check-in or deadline.
+  void _arm() {
+    _stopTimer();
     final s = state.session;
     if (s == null) return;
     final target = state.checkInDue ? s.deadline : s.checkInAt;
@@ -195,7 +97,7 @@ class ReadingSessionNotifier extends Notifier<ReadingSessionState> {
     if (!now.isBefore(s.checkInAt) && !state.checkInDue) {
       debugPrint(
         '[Session] check-in due ${now.difference(s.checkInAt).inMilliseconds} ms '
-            'after its scheduled time',
+        'after its scheduled time',
       );
       final reading = await _stillReading(s.itemId);
       final current = state.session;
@@ -225,30 +127,24 @@ class ReadingSessionNotifier extends Notifier<ReadingSessionState> {
       answerWithin: Duration(minutes: settings.answerMinutes),
     );
     state = ReadingSessionState(session: s, pending: state.pending);
-    await _prefs.setString(_sessionKey, s.encode());
+    await saveReadingSession(s);
     _arm();
-    await showSessionNotification(
-      itemId: s.itemId,
-      title: s.title,
-      startedAt: s.startedAt,
-    );
-    await scheduleCheckIn(title: s.title, at: s.checkInAt, deadline: s.deadline);
+    await _showTimer(s);
+    await _scheduleNextCheckIn(s);
   }
 
+  /// "Still reading": counts the time up to now.
   Future<void> confirm() async {
     final s = state.session;
     if (s == null) return;
     final next = s.confirmedAt(DateTime.now());
     state = ReadingSessionState(session: next, pending: state.pending);
-    await _prefs.setString(_sessionKey, next.encode());
+    await saveReadingSession(next);
     _arm();
-    await scheduleCheckIn(
-      title: next.title,
-      at: next.checkInAt,
-      deadline: next.deadline,
-    );
+    await _scheduleNextCheckIn(next);
   }
 
+  /// No answer in time: stops, counting up to the last confirmation.
   Future<void> autoStop() async {
     final s = state.session;
     if (s == null) return;
@@ -258,11 +154,10 @@ class ReadingSessionNotifier extends Notifier<ReadingSessionState> {
       minutes: minutesBetween(s.startedAt, s.lastConfirmedAt),
       endedAt: s.lastConfirmedAt,
     );
-    _timer?.cancel();
-    _timer = null;
+    _stopTimer();
     state = ReadingSessionState(pending: pending);
-    await _prefs.remove(_sessionKey);
-    await _prefs.setString(_pendingKey, pending.encode());
+    await removeReadingSession();
+    await savePendingUpdate(pending);
     await cancelSessionNotification();
     await cancelCheckInAlert();
   }
@@ -272,20 +167,15 @@ class ReadingSessionNotifier extends Notifier<ReadingSessionState> {
       session: state.session,
       checkInDue: state.checkInDue,
     );
-    await _prefs.remove(_pendingKey);
+    await removePendingUpdate();
   }
 
+  /// Ends the session without keeping an update to save.
   Future<void> end() async {
-    _timer?.cancel();
-    _timer = null;
+    _stopTimer();
     state = ReadingSessionState(pending: state.pending);
-    await _prefs.remove(_sessionKey);
+    await removeReadingSession();
     await cancelSessionNotification();
     await cancelCheckIn();
   }
 }
-
-final readingSessionProvider =
-NotifierProvider<ReadingSessionNotifier, ReadingSessionState>(
-  ReadingSessionNotifier.new,
-);

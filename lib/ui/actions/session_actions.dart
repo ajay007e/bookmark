@@ -3,9 +3,10 @@ import 'dart:math' show max;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../services/notifications/notifications.dart';
+import '../../services/notifications/notification_permissions.dart';
 import '../../data/database/app_database.dart';
 import '../../providers/app_providers.dart';
+import '../../core/time.dart';
 import '../../providers/reading/reading_session_provider.dart';
 import 'reading_actions.dart';
 import 'series_actions.dart' show confirmDialog;
