@@ -7,6 +7,7 @@ import '../../../core/format.dart';
 import '../../actions/series_actions.dart';
 import '../detail/score_badge.dart';
 import '../tracking/tick_circle.dart';
+import '../tracking/tick_state.dart';
 
 /// image | n. title / rating · date · runtime / description | tick
 /// Tap the text to expand a long description. Tap the tick to mark it watched

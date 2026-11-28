@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../providers/genre/genre_providers.dart';
 import '../../../providers/lists/list_providers.dart';
-import '../../widgets/common/app_nav_bar.dart';
+import '../../widgets/common/navigation/nav_bar_clearance.dart';
 import '../../widgets/lists/list_card.dart';
 import '../../widgets/lists/list_dialogs.dart';
 

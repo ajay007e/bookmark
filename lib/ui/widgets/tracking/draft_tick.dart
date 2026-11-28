@@ -3,9 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../data/database/app_database.dart';
 import '../../../models/labels.dart';
-import '../../../providers/core/repository_provider.dart';
-import '../../../providers/draft/draft_item.dart';
+import '../../actions/draft_actions.dart';
 import 'tick_circle.dart';
+import 'tick_spinner.dart';
+import 'tick_state.dart';
 
 /// The tick for an item that is not in your library yet.
 /// Tap = add it to Want. Nothing else is saved.
@@ -23,39 +24,18 @@ class _DraftTickState extends ConsumerState<DraftTick> {
 
   Future<void> _add() async {
     final messenger = ScaffoldMessenger.of(context);
-    final item = widget.item;
-    final label = statusLabel(item.type, Status.want);
 
     setState(() => _saving = true);
-    try {
-      await ref.read(repositoryProvider).add(resultFromDraft(item), Status.want);
-      messenger.showSnackBar(
-        SnackBar(content: Text('Added "${item.title}" to $label')),
-      );
-      // The page now switches to the saved item by itself.
-    } catch (_) {
-      if (!mounted) return;
-      setState(() => _saving = false);
-      messenger.showSnackBar(
-        const SnackBar(
-          content: Text('Could not add it. Check your connection and try again.'),
-        ),
-      );
-    }
+    final added = await addDraftToWant(ref, widget.item, messenger);
+    // Once added, the page switches to the saved item by itself.
+    if (added || !mounted) return;
+    setState(() => _saving = false);
+    showAddFailed(messenger);
   }
 
   @override
   Widget build(BuildContext context) {
-    if (_saving) {
-      return const SizedBox(
-        width: 40,
-        height: 40,
-        child: Padding(
-          padding: EdgeInsets.all(9),
-          child: CircularProgressIndicator(strokeWidth: 2.5),
-        ),
-      );
-    }
+    if (_saving) return const TickSpinner();
 
     return Tooltip(
       message: 'Add to ${statusLabel(widget.item.type, Status.want)}',

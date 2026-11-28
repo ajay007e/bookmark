@@ -3,7 +3,8 @@ import 'package:flutter/services.dart';
 
 import '../contents/contents_page.dart';
 import '../home/home_page.dart';
-import '../../widgets/common/app_nav_bar.dart';
+import '../../widgets/common/navigation/app_nav_bar.dart';
+import '../../widgets/common/navigation/app_nav_item.dart';
 import '../you/you_page.dart';
 
 class HomeShell extends StatefulWidget {

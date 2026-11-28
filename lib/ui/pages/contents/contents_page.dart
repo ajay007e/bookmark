@@ -6,7 +6,8 @@ import 'lists_tab.dart';
 import 'media_list_tab.dart';
 import '../search/search_page.dart';
 import '../../widgets/common/pill_segments.dart';
-import '../../widgets/common/premium_app_bar.dart';
+import '../../widgets/common/buttons/app_bar_action.dart';
+import '../../widgets/common/navigation/premium_app_bar.dart';
 
 /// The Contents tab: Movies, Series, Books and Lists as swipeable segments.
 class ContentsScreen extends StatefulWidget {

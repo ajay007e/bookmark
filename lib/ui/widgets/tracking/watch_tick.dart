@@ -3,11 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../data/database/app_database.dart';
 import '../../../models/labels.dart';
-import '../../../providers/core/database_provider.dart';
-import '../../../providers/core/repository_provider.dart';
 import '../../../providers/draft/draft_item.dart';
+import '../../actions/draft_actions.dart';
 import '../../actions/watch_actions.dart';
 import 'tick_circle.dart';
+import 'tick_spinner.dart';
+import 'tick_state.dart';
 
 /// The round tick next to the title.
 /// - Movie not in your library: tap = Watched now (saves it, with Undo).
@@ -39,62 +40,18 @@ class _WatchTickState extends ConsumerState<WatchTick> {
 
   Future<void> _add() async {
     final messenger = ScaffoldMessenger.of(context);
-    final item = widget.item;
-    final label = statusLabel(item.type, Status.want);
 
     setState(() => _busy = true);
-    try {
-      await ref.read(repositoryProvider).add(resultFromDraft(item), Status.want);
-      messenger.showSnackBar(
-        SnackBar(content: Text('Added "${item.title}" to $label')),
-      );
-    } catch (_) {
-      messenger.showSnackBar(
-        const SnackBar(
-          content: Text('Could not add it. Check your connection and try again.'),
-        ),
-      );
-    }
+    final added = await addDraftToWant(ref, widget.item, messenger);
+    if (!added) showAddFailed(messenger);
     if (mounted) setState(() => _busy = false);
   }
 
-  /// Unsaved movie: save it and mark it watched now, with an Undo.
   Future<void> _watchedNow() async {
     final messenger = ScaffoldMessenger.of(context);
-    final db = ref.read(databaseProvider);
-    final item = widget.item;
 
     setState(() => _busy = true);
-    try {
-      await ref.read(repositoryProvider).add(resultFromDraft(item), Status.want);
-      final id = await db.findId(item.type, item.externalId);
-      final saved = id == null ? null : await db.watchItem(id).first;
-      if (saved == null) throw StateError('The movie was not saved');
-      await db.markDone(saved, counted: true);
-
-      messenger
-        ..hideCurrentSnackBar()
-        ..showSnackBar(
-          SnackBar(
-            content: Text('Marked "${item.title}" as watched'),
-            // A snackbar with an action stays until dismissed unless
-            // persist is false. Now it goes away by itself after 5 seconds.
-            persist: false,
-            duration: const Duration(seconds: 5),
-            action: SnackBarAction(
-              label: 'Undo',
-              // Removes the movie again, together with its history.
-              onPressed: () => db.deleteItem(saved.id),
-            ),
-          ),
-        );
-    } catch (_) {
-      messenger.showSnackBar(
-        const SnackBar(
-          content: Text('Could not add it. Check your connection and try again.'),
-        ),
-      );
-    }
+    await watchDraftNow(ref, widget.item, messenger);
     if (mounted) setState(() => _busy = false);
   }
 
@@ -102,16 +59,7 @@ class _WatchTickState extends ConsumerState<WatchTick> {
   Widget build(BuildContext context) {
     final item = widget.item;
 
-    if (_busy) {
-      return const SizedBox(
-        width: 40,
-        height: 40,
-        child: Padding(
-          padding: EdgeInsets.all(9),
-          child: CircularProgressIndicator(strokeWidth: 2.5),
-        ),
-      );
-    }
+    if (_busy) return const TickSpinner();
 
     // Not in the library yet
     if (item.isDraft) {

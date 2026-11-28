@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+/// A small "Loading ..." or "Couldn't load ..." line for extra details.
+/// Takes no space once the data has arrived.
 class LoadNote extends StatelessWidget {
   const LoadNote({super.key, required this.state, required this.what});
 
@@ -25,7 +27,7 @@ class LoadNote extends StatelessWidget {
           ],
         ),
       ),
-      error: (_, __) => Padding(
+      error: (_, _) => Padding(
         padding: const EdgeInsets.only(top: 20),
         child: Text(
           "Couldn't load $what. Check your connection.",

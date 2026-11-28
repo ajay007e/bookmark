@@ -8,7 +8,7 @@ import '../../../providers/lists/list_providers.dart';
 import '../../actions/series_actions.dart';
 import '../../widgets/common/empty_state.dart';
 import '../../widgets/lists/list_dialogs.dart';
-import '../../widgets/common/poster_card.dart';
+import '../../widgets/common/poster/poster_card.dart';
 
 /// One custom list: its items in a grid. Long-press an item to remove it.
 class ListDetailScreen extends ConsumerWidget {

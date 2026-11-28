@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../data/database/app_database.dart';
 import '../../../providers/lists/list_providers.dart';
-import '../common/poster_card.dart';
+import '../common/poster/poster_image.dart';
 
 /// A list as a card: poster collage, name and item count.
 class ListCard extends ConsumerWidget {

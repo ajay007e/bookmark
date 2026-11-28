@@ -10,7 +10,7 @@ import '../../../data/database/app_database.dart';
 import '../../../providers/core/api_providers.dart';
 import '../../../providers/library/library_providers.dart';
 import '../../widgets/common/empty_state.dart';
-import '../../widgets/common/poster_card.dart';
+import '../../widgets/common/poster/poster_image.dart';
 
 void openSearch(BuildContext context, {MediaType type = MediaType.movie}) {
   Navigator.of(context).push(

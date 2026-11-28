@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// none = not started, active = watching or reading, done, dropped.
-enum TickState { none, active, done, dropped }
+import 'tick_state.dart';
 
 /// The round tick used on detail pages and for episodes.
 /// With no onTap and no onLongPress it looks disabled.
@@ -26,12 +25,32 @@ class TickCircle extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
 
     final (Color border, Color fill, Color iconColor, IconData icon) =
-    switch (state) {
-      TickState.none => (scheme.outline, Colors.transparent, scheme.outline, Icons.check),
-      TickState.active => (scheme.primary, Colors.transparent, scheme.primary, activeIcon),
-      TickState.done => (scheme.primary, scheme.primary, scheme.onPrimary, Icons.check),
-      TickState.dropped => (scheme.error, Colors.transparent, scheme.error, Icons.block),
-    };
+        switch (state) {
+          TickState.none => (
+            scheme.outline,
+            Colors.transparent,
+            scheme.outline,
+            Icons.check,
+          ),
+          TickState.active => (
+            scheme.primary,
+            Colors.transparent,
+            scheme.primary,
+            activeIcon,
+          ),
+          TickState.done => (
+            scheme.primary,
+            scheme.primary,
+            scheme.onPrimary,
+            Icons.check,
+          ),
+          TickState.dropped => (
+            scheme.error,
+            Colors.transparent,
+            scheme.error,
+            Icons.block,
+          ),
+        };
 
     final enabled = onTap != null || onLongPress != null;
     return Opacity(

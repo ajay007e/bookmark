@@ -1,20 +1,15 @@
 import 'package:flutter/material.dart';
 
-class ChoiceOption<T> {
-  const ChoiceOption(this.value, this.title, [this.subtitle]);
+import 'choice_option.dart';
 
-  final T value;
-  final String title;
-  final String? subtitle;
-}
-
+/// A bottom sheet to pick one option. Gives null when it is dismissed.
 Future<T?> showChoiceSheet<T>(
-    BuildContext context, {
-      required String title,
-      String? note,
-      required List<ChoiceOption<T>> options,
-      required T current,
-    }) {
+  BuildContext context, {
+  required String title,
+  String? note,
+  required List<ChoiceOption<T>> options,
+  required T current,
+}) {
   return showModalBottomSheet<T>(
     context: context,
     isScrollControlled: true,
@@ -37,7 +32,9 @@ Future<T?> showChoiceSheet<T>(
                   padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
                   child: Text(
                     note,
-                    style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+                    style: text.bodySmall?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
                   ),
                 ),
               for (final o in options)

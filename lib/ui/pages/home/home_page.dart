@@ -9,10 +9,12 @@ import '../../../providers/library/library_providers.dart';
 import '../../actions/reading_actions.dart';
 import '../search/search_page.dart';
 import '../../actions/series_actions.dart';
-import '../../widgets/common/app_nav_bar.dart';
+import '../../widgets/common/navigation/nav_bar_clearance.dart';
 import '../../widgets/common/empty_state.dart';
-import '../../widgets/common/poster_card.dart';
-import '../../widgets/common/premium_app_bar.dart';
+import '../../widgets/common/poster/poster_card.dart';
+import '../../widgets/common/poster/poster_image.dart';
+import '../../widgets/common/buttons/app_bar_action.dart';
+import '../../widgets/common/navigation/premium_app_bar.dart';
 import '../../widgets/reading/session_card.dart';
 
 final _wantMoviesHeroProvider = StreamProvider<List<MediaItem>>(

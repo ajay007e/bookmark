@@ -1,29 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../data/database/app_database.dart';
+import '../common/buttons/round_back_button.dart';
+import '../common/poster/poster_image.dart';
 import '../tracking/item_menu_button.dart';
-import '../common/poster_card.dart';
-
-/// The round back button shown over posters and in compact app bars.
-class RoundBackButton extends StatelessWidget {
-  const RoundBackButton({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(6),
-      child: IconButton.filled(
-        style: IconButton.styleFrom(
-          backgroundColor: Colors.black54,
-          foregroundColor: Colors.white,
-        ),
-        icon: const Icon(Icons.arrow_back),
-        onPressed: () => context.pop(),
-      ),
-    );
-  }
-}
 
 /// Collapsing poster header used at the top of every detail page.
 class DetailHeader extends StatelessWidget {

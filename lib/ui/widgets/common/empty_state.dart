@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
-import 'bookmark_illustration.dart';
+import 'illustration/bookmark_illustration.dart';
 
+/// The illustration with a message, for pages that have nothing to show yet.
 class EmptyState extends StatelessWidget {
   const EmptyState({
     super.key,

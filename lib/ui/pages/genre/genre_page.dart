@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../data/database/app_database.dart';
 import '../../../providers/genre/genre_providers.dart';
 import '../../widgets/common/empty_state.dart';
-import '../../widgets/common/poster_card.dart';
+import '../../widgets/common/poster/poster_card.dart';
 
 String _typeLabel(MediaType t) => switch (t) {
   MediaType.movie => 'Movies',

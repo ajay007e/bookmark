@@ -1,14 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/date_labels.dart';
+
 const double _barBody = 80;
-
-const _weekdays = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY', 'SUNDAY'];
-const _months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
-
-String _today() {
-  final d = DateTime.now();
-  return '${_weekdays[d.weekday - 1]}, ${d.day} ${_months[d.month - 1]}';
-}
 
 /// An editorial top bar: small eyebrow line, big gradient title, glass buttons.
 /// [eyebrow] defaults to today's date.
@@ -24,7 +18,8 @@ class PremiumAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String? eyebrow;
   final List<Widget> actions;
 
-  /// The Scaffold needs the height up front, so the status bar height is added here.
+  /// The Scaffold needs the height up front, so the status bar height is added
+  /// here.
   @override
   Size get preferredSize {
     final view = WidgetsBinding.instance.platformDispatcher.views.first;
@@ -51,7 +46,7 @@ class PremiumAppBar extends StatelessWidget implements PreferredSizeWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      eyebrow ?? _today(),
+                      eyebrow ?? weekdayDateLabel(DateTime.now()),
                       style: text.labelSmall?.copyWith(
                         color: scheme.primary,
                         fontWeight: FontWeight.w800,
@@ -81,44 +76,6 @@ class PremiumAppBar extends StatelessWidget implements PreferredSizeWidget {
               ),
               for (final a in actions) ...[const SizedBox(width: 10), a],
             ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// A round glass button with a hairline border, for the top bar.
-class AppBarAction extends StatelessWidget {
-  const AppBarAction({
-    super.key,
-    required this.icon,
-    required this.tooltip,
-    required this.onPressed,
-  });
-
-  final IconData icon;
-  final String tooltip;
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-
-    return Tooltip(
-      message: tooltip,
-      child: Material(
-        color: scheme.surfaceContainerHigh.withValues(alpha: 0.9),
-        shape: CircleBorder(
-          side: BorderSide(color: scheme.onSurface.withValues(alpha: 0.12)),
-        ),
-        child: InkWell(
-          customBorder: const CircleBorder(),
-          onTap: onPressed,
-          child: SizedBox(
-            width: 46,
-            height: 46,
-            child: Icon(icon, size: 22, color: scheme.onSurface),
           ),
         ),
       ),

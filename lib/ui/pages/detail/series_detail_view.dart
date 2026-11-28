@@ -15,6 +15,7 @@ import '../../../providers/draft/draft_series.dart';
 import '../../actions/series_actions.dart';
 import '../../widgets/detail/cast_row.dart';
 import '../../widgets/detail/credit_block.dart';
+import '../../widgets/common/buttons/round_back_button.dart';
 import '../../widgets/detail/detail_header.dart';
 import '../../widgets/series/episode_card.dart';
 import '../../widgets/tracking/item_menu_button.dart';

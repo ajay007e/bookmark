@@ -5,9 +5,9 @@ import '../../../data/database/app_database.dart';
 import '../../../models/labels.dart';
 import '../../../providers/library/library_providers.dart';
 import '../search/search_page.dart';
-import '../../widgets/common/app_nav_bar.dart';
+import '../../widgets/common/navigation/nav_bar_clearance.dart';
 import '../../widgets/common/empty_state.dart';
-import '../../widgets/common/poster_card.dart';
+import '../../widgets/common/poster/poster_card.dart';
 
 /// All books, movies or series with a status filter.
 /// It is a segment body inside the Contents tab, so it has no Scaffold.
