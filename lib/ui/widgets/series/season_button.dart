@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../data/database/app_database.dart';
-import '../../../providers/app_providers.dart';
+import '../../../providers/core/database_provider.dart';
 import '../../actions/series_actions.dart';
 
 /// Tap = mark the season watched now. Long press = choose now or earlier.

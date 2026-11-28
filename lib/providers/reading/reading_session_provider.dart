@@ -11,7 +11,7 @@ import '../../models/reading/reading_session_state.dart';
 import '../../services/notifications/check_in_notification.dart';
 import '../../services/notifications/session_notification.dart';
 import '../../services/preferences/reading_session_store.dart';
-import '../app_providers.dart';
+import '../core/database_provider.dart';
 import '../settings/reading_settings_provider.dart';
 
 final readingSessionProvider =

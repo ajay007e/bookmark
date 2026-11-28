@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../providers/settings/accent_provider.dart';
+import '../../theme/accent_options.dart';
+import '../../theme/accent_provider.dart';
 
 /// One scrollable row of colour circles. Tap one to change the accent colour.
 class AccentPicker extends ConsumerWidget {

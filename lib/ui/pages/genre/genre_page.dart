@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../data/database/app_database.dart';
-import '../../../providers/app_providers.dart';
+import '../../../providers/genre/genre_providers.dart';
 import '../../widgets/common/empty_state.dart';
 import '../../widgets/common/poster_card.dart';
 

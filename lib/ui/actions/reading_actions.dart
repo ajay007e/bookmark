@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/database/app_database.dart';
-import '../../providers/app_providers.dart';
+import '../../providers/core/database_provider.dart';
+import '../../providers/detail/book_providers.dart';
 import '../../providers/reading/reading_session_provider.dart';
 import 'series_actions.dart';
 import '../widgets/reading/progress_sheet.dart';

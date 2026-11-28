@@ -4,7 +4,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../data/database/app_database.dart';
 import '../../models/labels.dart';
-import '../../providers/app_providers.dart';
+import '../../providers/core/database_provider.dart';
+import '../../providers/core/repository_provider.dart';
 import '../../providers/draft/draft_item.dart';
 import '../../providers/draft/draft_saving.dart';
 import 'reading_actions.dart';

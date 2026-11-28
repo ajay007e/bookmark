@@ -1,8 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-
-const _key = 'accent';
 
 class AccentOption {
   const AccentOption(this.id, this.name, this.color);
@@ -32,28 +28,3 @@ const accentOptions = <AccentOption>[
   AccentOption('brown', 'Brown', Colors.brown),
   AccentOption('slate', 'Slate', Colors.blueGrey),
 ];
-
-/// The accent colour the user picked. Saved on the phone.
-final accentProvider =
-NotifierProvider<AccentNotifier, AccentOption>(AccentNotifier.new);
-
-class AccentNotifier extends Notifier<AccentOption> {
-  final _prefs = SharedPreferencesAsync();
-
-  @override
-  AccentOption build() {
-    _load(); // read the saved choice in the background
-    return accentOptions.first;
-  }
-
-  Future<void> _load() async {
-    final saved = await _prefs.getString(_key);
-    state = accentOptions.where((a) => a.id == saved).firstOrNull ??
-        accentOptions.first;
-  }
-
-  Future<void> set(AccentOption option) async {
-    state = option; // the whole app re-colours immediately
-    await _prefs.setString(_key, option.id);
-  }
-}

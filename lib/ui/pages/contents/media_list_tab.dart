@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../data/database/app_database.dart';
 import '../../../models/labels.dart';
-import '../../../providers/app_providers.dart';
+import '../../../providers/library/library_providers.dart';
 import '../search/search_page.dart';
 import '../../widgets/common/app_nav_bar.dart';
 import '../../widgets/common/empty_state.dart';

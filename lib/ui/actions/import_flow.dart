@@ -8,7 +8,7 @@ import '../../data/backup/importing/analyze_backup.dart';
 import '../../data/backup/importing/apply_backup.dart';
 import '../../data/backup/importing/backup_file.dart';
 import '../../data/backup/importing/import_preview.dart';
-import '../../providers/app_providers.dart';
+import '../../providers/core/database_provider.dart';
 import 'series_actions.dart' show confirmDialog;
 
 /// You > Backup and data > Import from JSON.

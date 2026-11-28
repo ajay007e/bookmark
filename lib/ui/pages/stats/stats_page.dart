@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../data/database/app_database.dart';
-import '../../../providers/app_providers.dart';
+import '../../../providers/library/library_providers.dart';
 import '../../../providers/stats/stats_provider.dart';
 import '../../../core/format.dart';
 import '../../../models/stats/stats_filter.dart';

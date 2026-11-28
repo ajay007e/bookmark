@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../providers/app_providers.dart';
+import '../../../providers/genre/genre_providers.dart';
+import '../../../providers/lists/list_providers.dart';
 import '../../widgets/common/app_nav_bar.dart';
 import '../../widgets/lists/list_card.dart';
 import '../../widgets/lists/list_dialogs.dart';

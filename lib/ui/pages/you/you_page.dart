@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../data/backup/backup_service.dart';
-import '../../../providers/app_providers.dart';
+import '../../../providers/core/database_provider.dart';
 import '../../../providers/settings/app_info_provider.dart';
 import '../../../providers/settings/daily_check_provider.dart';
 import '../../../core/format.dart';
@@ -10,7 +10,7 @@ import '../../../models/reading_settings.dart';
 import '../../../providers/settings/reading_settings_provider.dart';
 import '../../../config/regions.dart';
 import '../../../providers/settings/region_provider.dart';
-import '../../../providers/settings/theme_provider.dart';
+import '../../theme/theme_provider.dart';
 import '../../actions/import_flow.dart';
 import '../../widgets/settings/accent_picker.dart';
 import '../../widgets/common/app_nav_bar.dart';

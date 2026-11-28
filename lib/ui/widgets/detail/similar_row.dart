@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../models/search_result.dart';
 import '../../../data/database/app_database.dart';
-import '../../../providers/app_providers.dart';
+import '../../../providers/library/library_providers.dart';
 import '../common/poster_card.dart';
 
 /// "You may also like". Tap any item to open its page. Items already in your

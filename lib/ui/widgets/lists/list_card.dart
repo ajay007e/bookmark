@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../data/database/app_database.dart';
-import '../../../providers/app_providers.dart';
+import '../../../providers/lists/list_providers.dart';
 import '../common/poster_card.dart';
 
 /// A list as a card: poster collage, name and item count.

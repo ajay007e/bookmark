@@ -3,7 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../data/database/app_database.dart';
-import '../../../providers/app_providers.dart';
+import '../../../providers/core/database_provider.dart';
+import '../../../providers/detail/series_providers.dart';
+import '../../../providers/library/library_providers.dart';
 import '../../actions/reading_actions.dart';
 import '../search/search_page.dart';
 import '../../actions/series_actions.dart';

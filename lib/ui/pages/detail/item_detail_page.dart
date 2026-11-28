@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../models/search_result.dart';
 import '../../../data/database/app_database.dart';
-import '../../../providers/app_providers.dart';
+import '../../../providers/library/library_providers.dart';
 import 'book_detail_view.dart';
 import '../../../providers/draft/draft_item.dart';
 import 'movie_detail_view.dart';

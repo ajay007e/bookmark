@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/database/app_database.dart';
-import '../app_providers.dart';
+import '../core/api_providers.dart';
 
 /// The episodes of a series that is not saved yet, fetched from TMDB.
 /// They have negative ids, which no saved episode ever has.
