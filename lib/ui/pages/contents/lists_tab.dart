@@ -6,7 +6,7 @@ import '../../../providers/genre/genre_providers.dart';
 import '../../../providers/lists/list_providers.dart';
 import '../../widgets/common/navigation/nav_bar_clearance.dart';
 import '../../widgets/lists/list_card.dart';
-import '../../widgets/lists/list_dialogs.dart';
+import '../../actions/list_actions.dart';
 
 /// The Lists segment: browse by genre, then your own lists.
 class ListsScreen extends ConsumerWidget {

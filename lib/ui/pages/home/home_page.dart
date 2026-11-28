@@ -15,7 +15,7 @@ import '../../widgets/common/poster/poster_card.dart';
 import '../../widgets/common/poster/poster_image.dart';
 import '../../widgets/common/buttons/app_bar_action.dart';
 import '../../widgets/common/navigation/premium_app_bar.dart';
-import '../../widgets/reading/session_card.dart';
+import '../../widgets/reading/session/hero_session_button.dart';
 
 final _wantMoviesHeroProvider = StreamProvider<List<MediaItem>>(
       (ref) => ref.watch(databaseProvider).wantMoviesForHero(limit: 10),

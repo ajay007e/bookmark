@@ -9,8 +9,8 @@ import '../../providers/draft/draft_item.dart';
 
 // What the tick does for an item that is not in the library yet.
 
-/// Adds it to Want and says so. Gives false when it could not be added.
-Future<bool> addDraftToWant(
+/// Adds it to Want and says whether that worked.
+Future<void> addDraftToWant(
   WidgetRef ref,
   MediaItem item,
   ScaffoldMessengerState messenger,
@@ -21,9 +21,8 @@ Future<bool> addDraftToWant(
     messenger.showSnackBar(
       SnackBar(content: Text('Added "${item.title}" to $label')),
     );
-    return true;
   } catch (_) {
-    return false;
+    _showAddFailed(messenger);
   }
 }
 
@@ -59,11 +58,11 @@ Future<void> watchDraftNow(
         ),
       );
   } catch (_) {
-    showAddFailed(messenger);
+    _showAddFailed(messenger);
   }
 }
 
-void showAddFailed(ScaffoldMessengerState messenger) {
+void _showAddFailed(ScaffoldMessengerState messenger) {
   messenger.showSnackBar(
     const SnackBar(
       content: Text('Could not add it. Check your connection and try again.'),

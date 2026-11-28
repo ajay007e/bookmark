@@ -6,7 +6,8 @@ import '../../providers/core/database_provider.dart';
 import '../../providers/detail/book_providers.dart';
 import '../../providers/reading/reading_session_provider.dart';
 import 'series_actions.dart';
-import '../widgets/reading/progress_sheet.dart';
+import '../../models/reading/progress_result.dart';
+import '../widgets/reading/progress/progress_sheet.dart';
 
 int? _suggestedPages(WidgetRef ref, MediaItem item) =>
     ref.read(bookInfoProvider(item.externalId)).maybeWhen<int?>(

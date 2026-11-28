@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'rounded_poster.dart';
+
 /// A rounded 2:3 poster with a one-line title under it.
 class PosterTile extends StatelessWidget {
   const PosterTile({
@@ -19,13 +21,7 @@ class PosterTile extends StatelessWidget {
       mainAxisSize: mainAxisSize,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        AspectRatio(
-          aspectRatio: 2 / 3,
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(10),
-            child: poster,
-          ),
-        ),
+        RoundedPoster(child: poster),
         Padding(
           padding: const EdgeInsets.only(top: 4),
           child: Text(

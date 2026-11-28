@@ -38,20 +38,14 @@ class _WatchTickState extends ConsumerState<WatchTick> {
     Status.dropped => TickState.dropped,
   };
 
-  Future<void> _add() async {
+  /// Saves an item that is not in the library, with a spinner meanwhile.
+  Future<void> _save(
+    Future<void> Function(WidgetRef, MediaItem, ScaffoldMessengerState) action,
+  ) async {
     final messenger = ScaffoldMessenger.of(context);
 
     setState(() => _busy = true);
-    final added = await addDraftToWant(ref, widget.item, messenger);
-    if (!added) showAddFailed(messenger);
-    if (mounted) setState(() => _busy = false);
-  }
-
-  Future<void> _watchedNow() async {
-    final messenger = ScaffoldMessenger.of(context);
-
-    setState(() => _busy = true);
-    await watchDraftNow(ref, widget.item, messenger);
+    await action(ref, widget.item, messenger);
     if (mounted) setState(() => _busy = false);
   }
 
@@ -71,7 +65,7 @@ class _WatchTickState extends ConsumerState<WatchTick> {
         child: TickCircle(
           state: TickState.none,
           size: 40,
-          onTap: isMovie ? _watchedNow : _add,
+          onTap: () => _save(isMovie ? watchDraftNow : addDraftToWant),
           onLongPress: () => showWatchMenu(context, ref, item, widget.episodes),
         ),
       );

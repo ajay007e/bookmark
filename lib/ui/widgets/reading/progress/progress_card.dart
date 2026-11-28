@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../../../data/database/app_database.dart';
+import '../../../../data/database/app_database.dart';
+import '../../common/rounded_progress_bar.dart';
 
+/// The reading progress box on a book's page.
 class ProgressCard extends StatelessWidget {
   const ProgressCard({super.key, required this.item, required this.onUpdate});
 
@@ -14,13 +16,14 @@ class ProgressCard extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final pages = item.unit == ProgressUnit.pages;
 
-    final headline =
-    pages ? 'Page ${item.currentPage} of ${item.pageCount}' : '${item.currentPage}%';
+    final headline = pages
+        ? 'Page ${item.currentPage} of ${item.pageCount}'
+        : '${item.currentPage}%';
     final detail = pages
         ? '${item.percentDone}%'
         : (item.hasPages
-        ? 'About page ${item.pagesNow ?? 0} of ${item.pageCount}'
-        : null);
+              ? 'About page ${item.pagesNow ?? 0} of ${item.pageCount}'
+              : null);
 
     return Container(
       width: double.infinity,
@@ -41,15 +44,7 @@ class ProgressCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 8),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(4),
-            child: LinearProgressIndicator(
-              minHeight: 8,
-              value: item.progressMax == 0
-                  ? 0
-                  : (item.currentPage / item.progressMax).clamp(0.0, 1.0),
-            ),
-          ),
+          RoundedProgressBar(height: 8, value: item.progressFraction),
           const SizedBox(height: 12),
           Align(
             alignment: Alignment.centerRight,

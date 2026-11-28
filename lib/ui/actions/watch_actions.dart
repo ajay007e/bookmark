@@ -11,8 +11,8 @@ import '../../providers/draft/draft_saving.dart';
 import 'reading_actions.dart';
 import 'series_actions.dart';
 import '../widgets/lists/add_to_list_sheet.dart';
-import '../widgets/reading/drop_sheet.dart';
-import '../widgets/reading/progress_sheet.dart';
+import '../widgets/reading/drop/drop_sheet.dart';
+import '../../models/reading/progress_result.dart';
 
 enum WatchAction {
   addToWant,

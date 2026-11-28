@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../data/database/app_database.dart';
-import '../../../providers/core/database_provider.dart';
-import '../../actions/series_actions.dart';
+import '../../../../data/database/app_database.dart';
+import '../../../actions/season_actions.dart';
+import '../../../actions/series_actions.dart';
 
 /// Tap = mark the season watched now. Long press = choose now or earlier.
 class SeasonButton extends ConsumerWidget {
@@ -35,38 +35,21 @@ class SeasonButton extends ConsumerWidget {
           all: all,
           targets: todo,
         ),
-        onLongPress: () async {
-          final n = todo.length;
-          final counted = await askNowOrEarlier(
-            context,
-            title: 'Mark $n episode${n == 1 ? '' : 's'} as watched',
-          );
-          if (counted == null || !context.mounted) return;
-          await markEpisodes(
-            context,
-            ref,
-            series: series,
-            all: all,
-            targets: todo,
-            counted: counted,
-          );
-        },
+        onLongPress: () => markSeasonNowOrEarlier(
+          context,
+          ref,
+          series: series,
+          all: all,
+          targets: todo,
+        ),
         icon: const Icon(Icons.done_all),
         label: const Text('Mark season as watched'),
       );
     }
 
     return OutlinedButton.icon(
-      onPressed: () async {
-        final db = ref.read(databaseProvider);
-        final ok = await confirmDialog(
-          context,
-          title: 'Mark season as unwatched?',
-          message: 'All ${watched.length} watched episodes in this season will be unticked.',
-          yes: 'Unmark',
-        );
-        if (ok) await db.setEpisodesWatched(series.id, watched.map((e) => e.id), false);
-      },
+      onPressed: () =>
+          unmarkSeason(context, ref, series: series, watched: watched),
       icon: const Icon(Icons.undo),
       label: const Text('Mark season as unwatched'),
     );

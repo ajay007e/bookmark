@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/count_labels.dart';
 import '../../../data/database/app_database.dart';
 import '../../../providers/lists/list_providers.dart';
-import '../common/poster/poster_image.dart';
+import 'list_collage.dart';
 
 /// A list as a card: poster collage, name and item count.
 class ListCard extends ConsumerWidget {
@@ -29,7 +30,7 @@ class ListCard extends ConsumerWidget {
           Expanded(
             child: ClipRRect(
               borderRadius: BorderRadius.circular(16),
-              child: _Collage(items: items.take(4).toList()),
+              child: ListCollage(items: items.take(4).toList()),
             ),
           ),
           const SizedBox(height: 6),
@@ -39,55 +40,9 @@ class ListCard extends ConsumerWidget {
             overflow: TextOverflow.ellipsis,
             style: text.titleSmall?.copyWith(fontWeight: FontWeight.w700),
           ),
-          Text(count == 1 ? '1 item' : '$count items', style: text.bodySmall),
+          Text(itemCountLabel(count), style: text.bodySmall),
         ],
       ),
-    );
-  }
-}
-
-class _Collage extends StatelessWidget {
-  const _Collage({required this.items});
-
-  final List<MediaItem> items;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-
-    if (items.isEmpty) {
-      return ColoredBox(
-        color: scheme.surfaceContainerHighest,
-        child: Center(
-          child: Icon(Icons.collections_bookmark_outlined,
-              size: 36, color: scheme.onSurfaceVariant),
-        ),
-      );
-    }
-    if (items.length == 1) return PosterImage.fromItem(items[0]);
-
-    Widget cell(int i) => i < items.length
-        ? PosterImage.fromItem(items[i])
-        : ColoredBox(color: scheme.surfaceContainerHighest);
-
-    return Column(
-      children: [
-        Expanded(
-          child: Row(children: [
-            Expanded(child: cell(0)),
-            const SizedBox(width: 2),
-            Expanded(child: cell(1)),
-          ]),
-        ),
-        const SizedBox(height: 2),
-        Expanded(
-          child: Row(children: [
-            Expanded(child: cell(2)),
-            const SizedBox(width: 2),
-            Expanded(child: cell(3)),
-          ]),
-        ),
-      ],
     );
   }
 }

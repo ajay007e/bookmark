@@ -3,11 +3,15 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'countdown_ring.dart';
+
+/// Asks "Still reading?". Gives false when the user stops the session or does
+/// not answer before [deadline].
 Future<bool> showCheckInDialog(
-    BuildContext context,
-    DateTime deadline,
-    Duration total,
-    ) async {
+  BuildContext context,
+  DateTime deadline,
+  Duration total,
+) async {
   final answer = await showDialog<bool>(
     context: context,
     barrierDismissible: false,
@@ -61,11 +65,6 @@ class _CheckInState extends State<_CheckIn> {
     final scheme = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
     final seconds = _left.inSeconds < 0 ? 0 : _left.inSeconds;
-    final clock =
-        '${seconds ~/ 60}:${(seconds % 60).toString().padLeft(2, '0')}';
-    final fraction = widget.total.inSeconds == 0
-        ? 0.0
-        : (seconds / widget.total.inSeconds).clamp(0.0, 1.0);
 
     return AlertDialog(
       backgroundColor: scheme.errorContainer,
@@ -74,31 +73,7 @@ class _CheckInState extends State<_CheckIn> {
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          SizedBox(
-            width: 120,
-            height: 120,
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                Positioned.fill(
-                  child: CircularProgressIndicator(
-                    value: fraction,
-                    strokeWidth: 8,
-                    color: scheme.error,
-                    backgroundColor:
-                    scheme.onErrorContainer.withValues(alpha: 0.15),
-                  ),
-                ),
-                Text(
-                  clock,
-                  style: text.headlineMedium?.copyWith(
-                    fontWeight: FontWeight.w800,
-                    color: scheme.onErrorContainer,
-                  ),
-                ),
-              ],
-            ),
-          ),
+          CountdownRing(secondsLeft: seconds, total: widget.total),
           const SizedBox(height: 16),
           Text(
             'Answer before the countdown ends or the session stops.',

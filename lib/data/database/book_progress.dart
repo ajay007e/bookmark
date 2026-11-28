@@ -19,6 +19,11 @@ extension BookProgress on MediaItem {
 
   int get progressMax => unit == ProgressUnit.pages ? pageCount! : 100;
 
+  /// How far through the book, from 0 to 1, for progress bars.
+  double get progressFraction => progressMax == 0
+      ? 0.0
+      : (currentPage / progressMax).clamp(0.0, 1.0);
+
   int get percentDone => progressMax == 0
       ? 0
       : (currentPage * 100 / progressMax).round().clamp(0, 100).toInt();

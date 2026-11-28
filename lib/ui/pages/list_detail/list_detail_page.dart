@@ -7,7 +7,7 @@ import '../../../providers/core/database_provider.dart';
 import '../../../providers/lists/list_providers.dart';
 import '../../actions/series_actions.dart';
 import '../../widgets/common/empty_state.dart';
-import '../../widgets/lists/list_dialogs.dart';
+import '../../widgets/lists/list_name_dialog.dart';
 import '../../widgets/common/poster/poster_card.dart';
 
 /// One custom list: its items in a grid. Long-press an item to remove it.

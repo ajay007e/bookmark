@@ -4,7 +4,8 @@ import '../../data/database/app_database.dart';
 import '../../providers/core/database_provider.dart';
 import '../../providers/reading/reading_session_provider.dart';
 import '../../ui/actions/series_actions.dart' show confirmDialog;
-import '../../ui/widgets/reading/progress_sheet.dart';
+import '../../models/reading/progress_result.dart';
+import '../../ui/widgets/reading/progress/progress_sheet.dart';
 import '../ready_context.dart';
 
 bool _open = false;
