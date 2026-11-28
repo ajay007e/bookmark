@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../../data/database/app_database.dart';
-import '../../../data/queries/reading_queries.dart';
 
 class ProgressCard extends StatelessWidget {
   const ProgressCard({super.key, required this.item, required this.onUpdate});

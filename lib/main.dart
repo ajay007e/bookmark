@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'services/background/background_worker.dart';
 import 'services/notifications/notifications.dart';
 import 'data/database/app_database.dart';
-import 'data/queries/reading_queries.dart';
 import 'providers/app_providers.dart';
 import 'providers/reading/reading_session_provider.dart';
 import 'app/router.dart';

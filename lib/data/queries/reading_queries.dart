@@ -2,38 +2,10 @@ import 'package:drift/drift.dart';
 
 import '../database/app_database.dart';
 
-int convertValue(int value, ProgressUnit from, ProgressUnit to, int? pageCount) {
-  if (from == to || pageCount == null || pageCount <= 0) return value;
-  if (to == ProgressUnit.percent) {
-    return (value * 100 / pageCount).round().clamp(0, 100).toInt();
-  }
-  return (value * pageCount / 100).round().clamp(0, pageCount).toInt();
-}
-
 int _pagesOf(int value, ProgressUnit unit, int pageCount) =>
     unit == ProgressUnit.pages ? value : (value * pageCount / 100).round();
 
-extension BookProgress on MediaItem {
-  bool get hasPages => (pageCount ?? 0) > 0;
-
-  ProgressUnit get unit => !hasPages
-      ? ProgressUnit.percent
-      : (progressUnit ?? ProgressUnit.pages);
-
-  int get progressMax => unit == ProgressUnit.pages ? pageCount! : 100;
-
-  int get percentDone => progressMax == 0
-      ? 0
-      : (currentPage * 100 / progressMax).round().clamp(0, 100).toInt();
-
-  int? get pagesNow {
-    if (!hasPages || currentPage == 0) return null;
-    return unit == ProgressUnit.pages
-        ? currentPage
-        : (currentPage * pageCount! / 100).round();
-  }
-}
-
+/// Saving reading progress and history.
 extension ReadingQueries on AppDatabase {
   Future<bool> saveProgress(
       int itemId, {

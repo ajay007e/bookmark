@@ -24,7 +24,6 @@ import '../../widgets/series/season_card.dart';
 import '../../widgets/detail/section_divider.dart';
 import '../../widgets/detail/similar_row.dart';
 import '../../widgets/detail/title_row.dart';
-import '../../widgets/detail/watch_now.dart';
 import '../../widgets/tracking/watch_tick.dart';
 
 class SeriesDetailView extends ConsumerStatefulWidget {

@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../data/queries/stats_queries.dart';
+import '../../data/database/app_database.dart';
+import '../../models/stats/stat_entries.dart';
 import '../app_providers.dart';
 import '../../models/stats/stats_filter.dart';
 import '../../models/stats/stats_period.dart';

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../providers/app_providers.dart';
+import '../../../data/database/app_database.dart';
 
 /// Asks for a list name. Returns null when cancelled.
 Future<String?> askListName(

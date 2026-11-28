@@ -1,10 +1,9 @@
 import 'package:drift/drift.dart';
 
 import '../database/app_database.dart';
+import 'backup_format.dart';
 
 String? _iso(DateTime? d) => d?.toUtc().toIso8601String();
-
-const backupFormat = 1;
 
 extension ExportQueries on AppDatabase {
   Future<Map<String, Object?>> exportData() async {

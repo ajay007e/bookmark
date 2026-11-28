@@ -1,4 +1,4 @@
-import '../../data/queries/stats_queries.dart';
+import '../../models/stats/stat_entries.dart';
 import '../../models/enums.dart';
 import '../../models/stats/stats_filter.dart';
 import '../../models/stats/stats_period.dart';

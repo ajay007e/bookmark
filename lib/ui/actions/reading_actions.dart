@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/database/app_database.dart';
-import '../../data/queries/reading_queries.dart';
 import '../../providers/app_providers.dart';
 import '../../providers/reading/reading_session_provider.dart';
 import 'series_actions.dart';

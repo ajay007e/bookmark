@@ -4,6 +4,7 @@ import '../../models/search_result.dart';
 import '../../models/series_details.dart';
 import '../api/tmdb_client.dart';
 import '../database/app_database.dart';
+import '../database/episode_status.dart';
 
 /// Adds a search result to the local database, fetching extra details first.
 class LibraryRepository {
@@ -69,7 +70,7 @@ class LibraryRepository {
         // (An ongoing series ends up as Watching, not Watched.)
         final now = DateTime.now();
         final aired = (await _db.episodesOf(id))
-            .where((e) => e.airDate != null && !e.airDate!.isAfter(now));
+            .where((e) => e.hasAiredBy(now));
         await _db.setEpisodesWatched(
           id,
           aired.map((e) => e.id),

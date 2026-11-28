@@ -14,7 +14,6 @@ import '../../widgets/detail/meta_block.dart';
 import '../../widgets/detail/section_divider.dart';
 import '../../widgets/detail/similar_row.dart';
 import '../../widgets/detail/title_row.dart';
-import '../../widgets/detail/watch_now.dart';
 import '../../widgets/tracking/watch_tick.dart';
 
 class MovieDetailView extends ConsumerWidget {

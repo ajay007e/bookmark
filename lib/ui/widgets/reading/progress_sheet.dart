@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../data/database/app_database.dart';
-import '../../../data/queries/reading_queries.dart';
 
 class ProgressResult {
   const ProgressResult({

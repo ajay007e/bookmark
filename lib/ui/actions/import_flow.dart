@@ -4,7 +4,10 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../data/backup/import_queries.dart';
+import '../../data/backup/importing/analyze_backup.dart';
+import '../../data/backup/importing/apply_backup.dart';
+import '../../data/backup/importing/backup_file.dart';
+import '../../data/backup/importing/import_preview.dart';
 import '../../providers/app_providers.dart';
 import 'series_actions.dart' show confirmDialog;
 

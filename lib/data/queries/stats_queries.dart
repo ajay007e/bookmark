@@ -1,39 +1,10 @@
 import 'package:drift/drift.dart';
 
+import '../../core/text.dart';
+import '../../models/stats/stat_entries.dart';
 import '../database/app_database.dart';
 
-typedef WatchStats = ({int minutes, int movies, int episodes, int books});
-
-class StatEntry {
-  const StatEntry({
-    required this.type,
-    required this.itemId,
-    required this.title,
-    required this.genres,
-    required this.author,
-    required this.pageCount,
-    required this.watchedAt,
-    required this.minutes,
-  });
-
-  final MediaType type;
-  final int itemId;
-  final String title;
-  final List<String> genres;
-  final String? author;
-  final int? pageCount;
-  final DateTime watchedAt;
-  final int minutes;
-}
-
-class ReadEntry {
-  const ReadEntry({required this.readAt, required this.pages, required this.minutes});
-
-  final DateTime readAt;
-  final int? pages;
-  final int minutes;
-}
-
+/// History for the statistics.
 extension StatsQueries on AppDatabase {
   Stream<List<StatEntry>> watchStatEntries(DateTime? since) {
     Expression<bool> condition = watchLogs.counted.equals(true);
@@ -53,13 +24,7 @@ extension StatsQueries on AppDatabase {
             type: r.readTable(mediaItems).type,
             itemId: r.readTable(mediaItems).id,
             title: r.readTable(mediaItems).title,
-            genres: r
-                .readTable(mediaItems)
-                .genres
-                .split(',')
-                .map((g) => g.trim())
-                .where((g) => g.isNotEmpty)
-                .toList(),
+            genres: splitGenres(r.readTable(mediaItems).genres),
             author: r.readTable(mediaItems).author,
             pageCount: r.readTable(mediaItems).pageCount,
             watchedAt: r.readTable(watchLogs).watchedAt,
