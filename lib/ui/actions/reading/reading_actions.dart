@@ -1,40 +1,42 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../data/database/app_database.dart';
-import '../../providers/core/database_provider.dart';
-import '../../providers/detail/book_providers.dart';
-import '../../providers/reading/reading_session_provider.dart';
-import 'series_actions.dart';
-import '../../models/reading/progress_result.dart';
-import '../widgets/reading/progress/progress_sheet.dart';
+import '../../../data/database/app_database.dart';
+import '../../../models/reading/progress_result.dart';
+import '../../../providers/core/database_provider.dart';
+import '../../../providers/detail/book_providers.dart';
+import '../../../providers/reading/reading_session_provider.dart';
+import '../../widgets/reading/progress/finished_dialog.dart';
+import '../../widgets/reading/progress/progress_sheet.dart';
 
+/// The page count found online, to prefill the progress sheet.
 int? _suggestedPages(WidgetRef ref, MediaItem item) =>
     ref.read(bookInfoProvider(item.externalId)).maybeWhen<int?>(
       data: (i) => i.pages,
       orElse: () => null,
     );
 
+/// Opens the progress sheet. Gives null when it is cancelled.
 Future<ProgressResult?> askProgress(
-    BuildContext context,
-    WidgetRef ref,
-    MediaItem item, {
-      required bool starting,
-      int? fixedMinutes,
-    }) =>
-    showProgressSheet(
-      context,
-      item: item,
-      starting: starting,
-      suggestedPageCount: _suggestedPages(ref, item),
-      fixedMinutes: fixedMinutes,
-    );
+  BuildContext context,
+  WidgetRef ref,
+  MediaItem item, {
+  required bool starting,
+  int? fixedMinutes,
+}) => showProgressSheet(
+  context,
+  item: item,
+  starting: starting,
+  suggestedPageCount: _suggestedPages(ref, item),
+  fixedMinutes: fixedMinutes,
+);
 
+/// Asks where the user is starting from, then moves the book to Reading.
 Future<void> startReading(
-    BuildContext context,
-    WidgetRef ref,
-    MediaItem item,
-    ) async {
+  BuildContext context,
+  WidgetRef ref,
+  MediaItem item,
+) async {
   final r = await askProgress(context, ref, item, starting: true);
   if (r == null) return;
   await ref.read(databaseProvider).saveProgress(
@@ -45,12 +47,14 @@ Future<void> startReading(
   );
 }
 
+/// Asks for the new position and saves it. At the end of the book, offers to
+/// mark it as read. false when it was cancelled.
 Future<bool> updateProgressFlow(
-    BuildContext context,
-    WidgetRef ref,
-    MediaItem item, {
-      int? fixedMinutes,
-    }) async {
+  BuildContext context,
+  WidgetRef ref,
+  MediaItem item, {
+  int? fixedMinutes,
+}) async {
   final db = ref.read(databaseProvider);
   final r = await askProgress(
     context,
@@ -70,12 +74,7 @@ Future<bool> updateProgressFlow(
   );
 
   if (atEnd && context.mounted) {
-    final finished = await confirmDialog(
-      context,
-      title: 'Finished?',
-      message: 'You reached the end of "${item.title}". Mark it as read now?',
-      yes: 'Mark as read',
-    );
+    final finished = await confirmFinished(context, item.title);
     if (finished) {
       await db.markBookRead(item.id, counted: true);
       final s = ref.read(readingSessionProvider).session;

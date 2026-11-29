@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/database/app_database.dart';
+import '../../models/reading/progress_result.dart';
 import '../../providers/core/database_provider.dart';
 import '../../providers/reading/reading_session_provider.dart';
-import '../../ui/actions/series_actions.dart' show confirmDialog;
-import '../../models/reading/progress_result.dart';
+import '../../ui/widgets/reading/progress/finished_dialog.dart';
 import '../../ui/widgets/reading/progress/progress_sheet.dart';
 import '../ready_context.dart';
 
@@ -53,12 +53,7 @@ Future<void> showPendingUpdate(WidgetRef ref) async {
     await notifier.clearPending();
 
     if (atEnd && ctx.mounted) {
-      final finished = await confirmDialog(
-        ctx,
-        title: 'Finished?',
-        message: 'You reached the end of "${item.title}". Mark it as read now?',
-        yes: 'Mark as read',
-      );
+      final finished = await confirmFinished(ctx, item.title);
       if (finished) await db.markBookRead(item.id, counted: true);
     }
   } finally {

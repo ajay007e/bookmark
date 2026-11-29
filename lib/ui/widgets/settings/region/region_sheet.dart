@@ -1,14 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../config/regions.dart';
-import '../../../providers/settings/region_provider.dart';
+import 'region_list.dart';
 
-/// A scrollable list of countries. Tapping one saves it and closes the sheet.
-Future<void> showRegionSheet(BuildContext context, WidgetRef ref) {
-  final current = ref.read(regionProvider).asData?.value ?? defaultRegion;
-
-  return showModalBottomSheet<void>(
+/// A bottom sheet with a scrollable list of countries. Gives the code of the
+/// tapped country, or null when it is dismissed.
+Future<String?> askRegion(BuildContext context, {required String current}) {
+  return showModalBottomSheet<String>(
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
@@ -35,25 +32,10 @@ Future<void> showRegionSheet(BuildContext context, WidgetRef ref) {
               ),
             ),
             Expanded(
-              child: ListView.builder(
+              child: RegionList(
                 controller: scrollController,
-                itemCount: regions.length,
-                itemBuilder: (_, i) {
-                  final r = regions[i];
-                  final selected = r.code == current;
-                  return ListTile(
-                    selected: selected,
-                    title: Text(r.name),
-                    subtitle: Text(r.code),
-                    trailing: selected
-                        ? Icon(Icons.check_circle, color: scheme.primary)
-                        : null,
-                    onTap: () {
-                      ref.read(regionProvider.notifier).set(r.code);
-                      Navigator.of(sheetContext).pop();
-                    },
-                  );
-                },
+                current: current,
+                onPick: (code) => Navigator.of(sheetContext).pop(code),
               ),
             ),
           ],

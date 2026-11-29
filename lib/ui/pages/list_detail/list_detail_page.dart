@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../data/database/app_database.dart';
 import '../../../providers/core/database_provider.dart';
 import '../../../providers/lists/list_providers.dart';
-import '../../actions/series_actions.dart';
+import '../../widgets/common/dialogs/confirm_dialog.dart';
 import '../../widgets/common/empty_state.dart';
 import '../../widgets/lists/list_name_dialog.dart';
 import '../../widgets/common/poster/poster_card.dart';

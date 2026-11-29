@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 import '../../../../core/count_labels.dart';
 import '../../../../data/database/app_database.dart';
 import '../../../../models/detail/season_info.dart';
-import '../../../actions/series_actions.dart';
 import '../../common/rounded_progress_bar.dart';
 import '../score_line.dart';
+import '../../../../data/database/episode_status.dart';
 
 /// Season n            5/10
 /// rating · year · n episodes
@@ -32,7 +32,7 @@ class SeasonSummary extends StatelessWidget {
         ? episodes.length
         : (info?.episodeCount ?? 0);
     final watched = episodes.where((e) => e.watched).length;
-    final aired = episodes.where((e) => isAired(e, now)).length;
+    final aired = episodes.where((e) => e.hasAiredBy(now)).length;
     final year =
         info?.airDate?.year ??
         episodes.map((e) => e.airDate).whereType<DateTime>().firstOrNull?.year;

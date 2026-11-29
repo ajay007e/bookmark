@@ -12,12 +12,12 @@ import '../../../config/regions.dart';
 import '../../../providers/settings/region_provider.dart';
 import '../../theme/theme_provider.dart';
 import '../../actions/import_flow.dart';
-import '../../widgets/settings/accent_picker.dart';
+import '../../widgets/settings/accent/accent_picker.dart';
 import '../../widgets/common/navigation/nav_bar_clearance.dart';
 import '../../widgets/common/navigation/premium_app_bar.dart';
-import '../../widgets/settings/reading_times_sheet.dart';
-import '../../widgets/settings/region_sheet.dart';
+import '../../actions/settings_actions.dart';
 import '../../widgets/settings/settings_section.dart';
+import '../../widgets/settings/settings_tile.dart';
 import '../../widgets/stats/stats_card.dart';
 
 class YouScreen extends ConsumerWidget {
@@ -153,7 +153,7 @@ class YouScreen extends ConsumerWidget {
                 'Every ${minutesLabel(reading.checkInMinutes)}, '
                     '${minutesLabel(reading.answerMinutes)} to answer',
                 trailing: const Icon(Icons.chevron_right),
-                onTap: () => showReadingTimesSheet(context, ref),
+                onTap: () => editReadingTimes(context, ref),
               ),
             ],
           ),
@@ -166,7 +166,7 @@ class YouScreen extends ConsumerWidget {
                 title: 'Region',
                 subtitle: '${regionName(region)} ($region)',
                 trailing: const Icon(Icons.chevron_right),
-                onTap: () => showRegionSheet(context, ref),
+                onTap: () => editRegion(context, ref),
               ),
             ],
           ),

@@ -6,9 +6,10 @@ import '../../../data/database/app_database.dart';
 import '../../../providers/core/database_provider.dart';
 import '../../../providers/detail/series_providers.dart';
 import '../../../providers/library/library_providers.dart';
-import '../../actions/reading_actions.dart';
+import '../../actions/reading/reading_actions.dart';
 import '../search/search_page.dart';
-import '../../actions/series_actions.dart';
+import '../../../services/series/next_episode.dart';
+import '../../actions/series/series_actions.dart';
 import '../../widgets/common/navigation/nav_bar_clearance.dart';
 import '../../widgets/common/empty_state.dart';
 import '../../widgets/common/poster/poster_card.dart';
@@ -16,6 +17,7 @@ import '../../widgets/common/poster/poster_image.dart';
 import '../../widgets/common/buttons/app_bar_action.dart';
 import '../../widgets/common/navigation/premium_app_bar.dart';
 import '../../widgets/reading/session/hero_session_button.dart';
+import '../../../data/database/episode_status.dart';
 
 final _wantMoviesHeroProvider = StreamProvider<List<MediaItem>>(
       (ref) => ref.watch(databaseProvider).wantMoviesForHero(limit: 10),
@@ -175,7 +177,7 @@ class _HeroCard extends ConsumerWidget {
     if (isSeries) {
       final hasNew = item.status == Status.done ||
           eps.any((e) =>
-          !e.watched && isAired(e, now) && e.airDate!.isAfter(item.lastActivityAt));
+          !e.watched && e.hasAiredBy(now) && e.airDate!.isAfter(item.lastActivityAt));
       if (hasNew) subtitle = 'New episode available';
     }
 

@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../data/database/app_database.dart';
 import '../../../../providers/reading/reading_session_provider.dart';
-import '../../../actions/session_actions.dart';
+import '../../../actions/reading/session_actions.dart';
 import 'elapsed_text.dart';
 
 /// "Start session", or the running time with a stop icon, on a hero card.

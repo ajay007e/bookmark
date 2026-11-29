@@ -3,6 +3,9 @@ import 'app_database.dart';
 extension EpisodeAiring on Episode {
   /// True when the episode has a known air date that is not after [time].
   bool hasAiredBy(DateTime time) => airDate != null && !airDate!.isAfter(time);
+
+  /// Orders episodes across seasons: season 2 episode 3 gives 20003.
+  int get seriesOrder => seasonNumber * 10000 + episodeNumber;
 }
 
 /// The status of a series, worked out from its ticked episodes. A series

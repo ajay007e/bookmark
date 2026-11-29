@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 
 import '../../../../data/database/app_database.dart';
 import '../../../../models/detail/season_detail.dart';
-import '../../../actions/series_actions.dart';
 import '../../tracking/tick_circle.dart';
 import '../../tracking/tick_state.dart';
 import 'episode_still.dart';
 import 'episode_summary.dart';
+import '../../../../data/database/episode_status.dart';
 
 /// image | n. title / rating · date · runtime / description | tick
 /// Tap the text to expand a long description. Tap the tick to mark it watched
@@ -36,7 +36,7 @@ class _EpisodeCardState extends State<EpisodeCard> {
   Widget build(BuildContext context) {
     final e = widget.episode;
     final d = widget.detail;
-    final aired = isAired(e, DateTime.now());
+    final aired = e.hasAiredBy(DateTime.now());
     final hasOverview = (d?.overview ?? '').isNotEmpty;
 
     return InkWell(

@@ -5,7 +5,7 @@ import '../../../data/database/app_database.dart';
 import '../../../providers/detail/series_providers.dart';
 import '../../../providers/draft/draft_item.dart';
 import '../../../providers/draft/draft_series.dart';
-import '../../actions/watch_actions.dart';
+import '../../actions/tracking/watch_actions.dart';
 import '../common/buttons/overlay_icon_button.dart';
 
 /// The round "more" button on every detail page. It opens the same options

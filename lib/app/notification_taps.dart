@@ -1,7 +1,7 @@
 import '../models/reading/reading_session.dart';
 import '../providers/core/database_provider.dart';
 import '../providers/reading/reading_session_provider.dart';
-import '../ui/actions/session_actions.dart';
+import '../ui/actions/reading/session_actions.dart';
 import '../data/database/app_database.dart';
 import 'app_ref.dart';
 import 'ready_context.dart';

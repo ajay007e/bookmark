@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../data/database/app_database.dart';
-import '../../../actions/season_actions.dart';
-import '../../../actions/series_actions.dart';
+import '../../../actions/series/season_actions.dart';
+import '../../../actions/series/series_actions.dart';
+import '../../../../data/database/episode_status.dart';
 
 /// Tap = mark the season watched now. Long press = choose now or earlier.
 class SeasonButton extends ConsumerWidget {
@@ -21,7 +22,7 @@ class SeasonButton extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final now = DateTime.now();
-    final todo = season.where((e) => !e.watched && isAired(e, now)).toList();
+    final todo = season.where((e) => !e.watched && e.hasAiredBy(now)).toList();
     final watched = season.where((e) => e.watched).toList();
 
     if (todo.isEmpty && watched.isEmpty) return const SizedBox.shrink();
