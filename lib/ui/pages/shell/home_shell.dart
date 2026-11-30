@@ -20,7 +20,7 @@ class _HomeShellState extends State<HomeShell> {
   static const _pages = <Widget>[
     HomePage(),
     ContentsPage(),
-    YouScreen(),
+    YouPage(),
   ];
 
   static const _items = <AppNavItem>[

@@ -18,7 +18,7 @@ final appRouter = GoRouter(
     ),
     GoRoute(
       path: '/item/:id',
-      builder: (context, state) => ItemDetailScreen(
+      builder: (context, state) => ItemDetailPage(
         id: int.parse(state.pathParameters['id']!),
       ),
     ),
@@ -30,7 +30,7 @@ final appRouter = GoRouter(
         if (result is! SearchResult) {
           return const Scaffold(body: Center(child: Text('Nothing to show.')));
         }
-        return ItemDetailScreen.preview(result: result);
+        return ItemDetailPage.preview(result: result);
       },
     ),
     // /genre?name=Drama
@@ -53,7 +53,7 @@ final appRouter = GoRouter(
         final name = state.uri.queryParameters['period'];
         final period = StatsPeriod.values.where((p) => p.name == name).firstOrNull ??
             StatsPeriod.month;
-        return StatsScreen(initialPeriod: period);
+        return StatsPage(initialPeriod: period);
       },
     ),
   ],
