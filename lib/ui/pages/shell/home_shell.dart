@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../contents/contents_page.dart';
-import '../home/home_page.dart';
 import '../../widgets/common/navigation/app_nav_bar.dart';
 import '../../widgets/common/navigation/app_nav_item.dart';
+import '../contents/contents_page.dart';
+import '../home/home_page.dart';
 import '../you/you_page.dart';
 
 class HomeShell extends StatefulWidget {
@@ -18,8 +18,8 @@ class _HomeShellState extends State<HomeShell> {
   int _index = 0;
 
   static const _pages = <Widget>[
-    HomeScreen(),
-    ContentsScreen(),
+    HomePage(),
+    ContentsPage(),
     YouScreen(),
   ];
 

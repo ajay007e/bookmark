@@ -13,6 +13,11 @@ final heroProvider = StreamProvider<List<MediaItem>>(
   (ref) => ref.watch(databaseProvider).hero(),
 );
 
+/// Wish list movies shown after the items in progress on the Home carousel.
+final wantMoviesHeroProvider = StreamProvider<List<MediaItem>>(
+  (ref) => ref.watch(databaseProvider).wantMoviesForHero(limit: 10),
+);
+
 final recentWatchedProvider = StreamProvider<List<MediaItem>>(
   (ref) => ref.watch(databaseProvider).recentWatched(),
 );

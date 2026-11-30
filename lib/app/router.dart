@@ -3,10 +3,10 @@ import 'package:go_router/go_router.dart';
 
 import '../models/search_result.dart';
 import '../models/stats/stats_period.dart';
-import '../ui/pages/genre/genre_page.dart';
-import '../ui/pages/shell/home_shell.dart';
 import '../ui/pages/detail/item_detail_page.dart';
+import '../ui/pages/genre/genre_page.dart';
 import '../ui/pages/list_detail/list_detail_page.dart';
+import '../ui/pages/shell/home_shell.dart';
 import '../ui/pages/stats/stats_page.dart';
 
 /// All app addresses live here.
@@ -36,13 +36,13 @@ final appRouter = GoRouter(
     // /genre?name=Drama
     GoRoute(
       path: '/genre',
-      builder: (context, state) => GenreScreen(
+      builder: (context, state) => GenrePage(
         genre: state.uri.queryParameters['name'] ?? '',
       ),
     ),
     GoRoute(
       path: '/list/:id',
-      builder: (context, state) => ListDetailScreen(
+      builder: (context, state) => ListDetailPage(
         id: int.parse(state.pathParameters['id']!),
       ),
     ),

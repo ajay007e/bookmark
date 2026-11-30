@@ -10,3 +10,10 @@ String statusLabel(MediaType type, Status status) {
     Status.dropped => 'Did not complete',
   };
 }
+
+/// The plural name of a type, for headings and chips.
+String typeLabel(MediaType type) => switch (type) {
+  MediaType.movie => 'Movies',
+  MediaType.series => 'Series',
+  MediaType.book => 'Books',
+};

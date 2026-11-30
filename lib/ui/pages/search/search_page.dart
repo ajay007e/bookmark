@@ -4,30 +4,26 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../models/search_result.dart';
 import '../../../config/secrets.dart';
 import '../../../data/database/app_database.dart';
+import '../../../models/search_result.dart';
 import '../../../providers/core/api_providers.dart';
 import '../../../providers/library/library_providers.dart';
 import '../../widgets/common/empty_state.dart';
-import '../../widgets/common/poster/poster_image.dart';
+import '../../widgets/search/media_type_selector.dart';
+import '../../widgets/search/search_field.dart';
+import '../../widgets/search/search_results_list.dart';
 
-void openSearch(BuildContext context, {MediaType type = MediaType.movie}) {
-  Navigator.of(context).push(
-    MaterialPageRoute(builder: (_) => SearchScreen(initialType: type)),
-  );
-}
-
-class SearchScreen extends ConsumerStatefulWidget {
-  const SearchScreen({super.key, this.initialType = MediaType.movie});
+class SearchPage extends ConsumerStatefulWidget {
+  const SearchPage({super.key, this.initialType = MediaType.movie});
 
   final MediaType initialType;
 
   @override
-  ConsumerState<SearchScreen> createState() => _SearchScreenState();
+  ConsumerState<SearchPage> createState() => _SearchPageState();
 }
 
-class _SearchScreenState extends ConsumerState<SearchScreen> {
+class _SearchPageState extends ConsumerState<SearchPage> {
   late MediaType _type = widget.initialType;
   final _controller = TextEditingController();
   Timer? _debounce;
@@ -53,6 +49,11 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     _debounce?.cancel();
     _debounce = Timer(const Duration(milliseconds: 500), _search);
     setState(() {}); // refresh the clear button
+  }
+
+  void _clear() {
+    _controller.clear();
+    _search();
   }
 
   void _changeType(MediaType type) {
@@ -131,39 +132,16 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-            child: SegmentedButton<MediaType>(
-              showSelectedIcon: false,
-              segments: const [
-                ButtonSegment(value: MediaType.movie, icon: Icon(Icons.movie_outlined), label: Text('Movies')),
-                ButtonSegment(value: MediaType.series, icon: Icon(Icons.tv_outlined), label: Text('Series')),
-                ButtonSegment(value: MediaType.book, icon: Icon(Icons.menu_book_outlined), label: Text('Books')),
-              ],
-              selected: {_type},
-              onSelectionChanged: (s) => _changeType(s.first),
-            ),
+            child: MediaTypeSelector(selected: _type, onChanged: _changeType),
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: TextField(
+            child: SearchField(
               controller: _controller,
-              autofocus: true,
-              textInputAction: TextInputAction.search,
+              hint: _hint,
               onChanged: _onChanged,
-              onSubmitted: (_) => _search(),
-              decoration: InputDecoration(
-                hintText: _hint,
-                prefixIcon: const Icon(Icons.search),
-                suffixIcon: _controller.text.isEmpty
-                    ? null
-                    : IconButton(
-                  icon: const Icon(Icons.clear),
-                  onPressed: () {
-                    _controller.clear();
-                    _search();
-                  },
-                ),
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(28)),
-              ),
+              onSubmitted: _search,
+              onClear: _clear,
             ),
           ),
           const SizedBox(height: 8),
@@ -179,7 +157,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
       return EmptyState(compact: true, title: 'Search problem', message: _error!);
     }
     if (_controller.text.trim().length < 2) {
-      return EmptyState(
+      return const EmptyState(
         compact: true,
         title: 'Find something to add',
         message: 'Type at least two letters above to search.',
@@ -193,29 +171,6 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
       );
     }
 
-    return ListView.separated(
-      itemCount: _results.length,
-      separatorBuilder: (_, __) => const Divider(height: 1),
-      itemBuilder: (_, i) {
-        final r = _results[i];
-        final ownedId = owned[r.externalId];
-        return ListTile(
-          leading: SizedBox(
-            width: 48,
-            height: 72,
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(6),
-              child: PosterImage(type: r.type, title: r.title, url: r.posterUrl),
-            ),
-          ),
-          title: Text(r.title, maxLines: 2, overflow: TextOverflow.ellipsis),
-          subtitle: r.subtitle.isEmpty ? null : Text(r.subtitle, maxLines: 1, overflow: TextOverflow.ellipsis),
-          trailing: ownedId != null
-              ? const Chip(label: Text('Added'), visualDensity: VisualDensity.compact)
-              : const Icon(Icons.chevron_right),
-          onTap: () => _open(r, ownedId),
-        );
-      },
-    );
+    return SearchResultsList(results: _results, owned: owned, onOpen: _open);
   }
 }

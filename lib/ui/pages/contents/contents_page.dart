@@ -2,22 +2,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../data/database/app_database.dart';
-import 'lists_tab.dart';
-import 'media_list_tab.dart';
-import '../search/search_page.dart';
-import '../../widgets/common/pill_segments.dart';
+import '../../actions/search_actions.dart';
 import '../../widgets/common/buttons/app_bar_action.dart';
 import '../../widgets/common/navigation/premium_app_bar.dart';
+import '../../widgets/common/pill_segments.dart';
+import 'lists_tab.dart';
+import 'media_list_tab.dart';
 
 /// The Contents tab: Movies, Series, Books and Lists as swipeable segments.
-class ContentsScreen extends StatefulWidget {
-  const ContentsScreen({super.key});
+class ContentsPage extends StatefulWidget {
+  const ContentsPage({super.key});
 
   @override
-  State<ContentsScreen> createState() => _ContentsScreenState();
+  State<ContentsPage> createState() => _ContentsPageState();
 }
 
-class _ContentsScreenState extends State<ContentsScreen> {
+class _ContentsPageState extends State<ContentsPage> {
   static const _labels = ['Movies', 'Series', 'Books', 'Lists'];
 
   final _pages = PageController();
@@ -79,10 +79,10 @@ class _ContentsScreenState extends State<ContentsScreen> {
                 if (!_animating) setState(() => _index = i);
               },
               children: const [
-                MediaListScreen(type: MediaType.movie),
-                MediaListScreen(type: MediaType.series),
-                MediaListScreen(type: MediaType.book),
-                ListsScreen(),
+                MediaListTab(type: MediaType.movie),
+                MediaListTab(type: MediaType.series),
+                MediaListTab(type: MediaType.book),
+                ListsTab(),
               ],
             ),
           ),
