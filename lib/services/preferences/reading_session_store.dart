@@ -7,10 +7,9 @@ import '../../models/reading/reading_session.dart';
 const _sessionKey = 'readingSession';
 const _pendingKey = 'readingPendingUpdate';
 
-Future<ReadingSession?> loadReadingSession() async =>
-    ReadingSession.decode(
-      await SharedPreferencesAsync().getString(_sessionKey),
-    );
+Future<ReadingSession?> loadReadingSession() async => ReadingSession.decode(
+  await SharedPreferencesAsync().getString(_sessionKey),
+);
 
 Future<void> saveReadingSession(ReadingSession session) =>
     SharedPreferencesAsync().setString(_sessionKey, session.encode());

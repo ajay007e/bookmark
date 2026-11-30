@@ -12,7 +12,10 @@ Future<bool?> askNowOrEarlier(BuildContext context, {required String title}) {
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
-            child: Text(title, style: Theme.of(sheetContext).textTheme.titleLarge),
+            child: Text(
+              title,
+              style: Theme.of(sheetContext).textTheme.titleLarge,
+            ),
           ),
           ListTile(
             leading: const Icon(Icons.check_circle_outline),

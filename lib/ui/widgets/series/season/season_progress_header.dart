@@ -22,9 +22,7 @@ class SeasonProgressHeader extends StatelessWidget {
       children: [
         Row(
           children: [
-            Expanded(
-              child: Text('Episodes $total', style: text.titleMedium),
-            ),
+            Expanded(child: Text('Episodes $total', style: text.titleMedium)),
             if (total > 0) Text('$watched/$total', style: text.titleSmall),
           ],
         ),

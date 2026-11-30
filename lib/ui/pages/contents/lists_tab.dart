@@ -40,10 +40,8 @@ class ListsTab extends ConsumerWidget {
         const ListSectionHeading('My lists'),
         const SizedBox(height: 12),
         lists.when(
-          data: (all) => ListGrid(
-            lists: all,
-            onNew: () => createListFlow(context, ref),
-          ),
+          data: (all) =>
+              ListGrid(lists: all, onNew: () => createListFlow(context, ref)),
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (e, _) => Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),

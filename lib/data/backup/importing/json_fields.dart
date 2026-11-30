@@ -15,12 +15,16 @@ T? optionalField<T>(Map<String, dynamic> j, String k) {
 
 /// Finds the enum value saved by its name.
 T enumByName<T extends Enum>(List<T> values, String name) => values.firstWhere(
-      (v) => v.name == name,
+  (v) => v.name == name,
   orElse: () => throw FormatException('Unknown value "$name" in the backup.'),
 );
 
 /// An enum field that may be missing.
-T? optionalEnumField<T extends Enum>(List<T> values, Map<String, dynamic> j, String k) {
+T? optionalEnumField<T extends Enum>(
+  List<T> values,
+  Map<String, dynamic> j,
+  String k,
+) {
   final s = optionalField<String>(j, k);
   return s == null ? null : enumByName(values, s);
 }

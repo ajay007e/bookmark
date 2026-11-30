@@ -12,15 +12,11 @@ import '../ui/pages/stats/stats_page.dart';
 /// All app addresses live here.
 final appRouter = GoRouter(
   routes: [
-    GoRoute(
-      path: '/',
-      builder: (context, state) => const HomeShell(),
-    ),
+    GoRoute(path: '/', builder: (context, state) => const HomeShell()),
     GoRoute(
       path: '/item/:id',
-      builder: (context, state) => ItemDetailPage(
-        id: int.parse(state.pathParameters['id']!),
-      ),
+      builder: (context, state) =>
+          ItemDetailPage(id: int.parse(state.pathParameters['id']!)),
     ),
     // An item that is not in the library yet. The search result comes in `extra`.
     GoRoute(
@@ -36,22 +32,21 @@ final appRouter = GoRouter(
     // /genre?name=Drama
     GoRoute(
       path: '/genre',
-      builder: (context, state) => GenrePage(
-        genre: state.uri.queryParameters['name'] ?? '',
-      ),
+      builder: (context, state) =>
+          GenrePage(genre: state.uri.queryParameters['name'] ?? ''),
     ),
     GoRoute(
       path: '/list/:id',
-      builder: (context, state) => ListDetailPage(
-        id: int.parse(state.pathParameters['id']!),
-      ),
+      builder: (context, state) =>
+          ListDetailPage(id: int.parse(state.pathParameters['id']!)),
     ),
     // /stats?period=month
     GoRoute(
       path: '/stats',
       builder: (context, state) {
         final name = state.uri.queryParameters['period'];
-        final period = StatsPeriod.values.where((p) => p.name == name).firstOrNull ??
+        final period =
+            StatsPeriod.values.where((p) => p.name == name).firstOrNull ??
             StatsPeriod.month;
         return StatsPage(initialPeriod: period);
       },

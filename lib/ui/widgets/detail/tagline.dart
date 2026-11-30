@@ -11,9 +11,8 @@ class Tagline extends StatelessWidget {
     padding: const EdgeInsets.only(top: 20),
     child: Text(
       tagline,
-      style: Theme.of(
-        context,
-      ).textTheme.bodyLarge?.copyWith(fontStyle: FontStyle.italic),
+      style: Theme.of(context).textTheme.bodyLarge
+          ?.copyWith(fontStyle: FontStyle.italic),
     ),
   );
 }

@@ -11,10 +11,11 @@ extension ItemQueries on AppDatabase {
       (select(mediaItems)..where((t) => t.id.equals(id))).watchSingleOrNull();
 
   Future<int?> findId(MediaType type, String externalId) async {
-    final row = await (select(mediaItems)
-      ..where((t) =>
-      t.type.equalsValue(type) & t.externalId.equals(externalId)))
-        .getSingleOrNull();
+    final row =
+        await (select(mediaItems)..where(
+              (t) => t.type.equalsValue(type) & t.externalId.equals(externalId),
+            ))
+            .getSingleOrNull();
     return row?.id;
   }
 
@@ -28,8 +29,7 @@ extension ItemQueries on AppDatabase {
           droppedAtPage: status == Status.dropped
               ? const Value.absent()
               : const Value(null),
-          lastActivityAt:
-          touch ? Value(DateTime.now()) : const Value.absent(),
+          lastActivityAt: touch ? Value(DateTime.now()) : const Value.absent(),
         ),
       );
 
@@ -64,8 +64,8 @@ extension ItemQueries on AppDatabase {
 
   Stream<int> itemCount() {
     final count = mediaItems.id.count();
-    return (selectOnly(mediaItems)..addColumns([count]))
-        .map((row) => row.read(count) ?? 0)
-        .watchSingle();
+    return (selectOnly(
+      mediaItems,
+    )..addColumns([count])).map((row) => row.read(count) ?? 0).watchSingle();
   }
 }

@@ -15,7 +15,10 @@ class CreditBlock extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: text.titleSmall?.copyWith(color: scheme.onSurfaceVariant)),
+        Text(
+          label,
+          style: text.titleSmall?.copyWith(color: scheme.onSurfaceVariant),
+        ),
         const SizedBox(height: 4),
         Text(names.join(', '), style: text.bodyLarge),
       ],

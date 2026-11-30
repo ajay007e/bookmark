@@ -42,7 +42,11 @@ class SessionButton extends ConsumerWidget {
           fraction: item.progressFraction,
           running: running,
           child: running
-              ? ElapsedText(since: s.startedAt, compact: true, style: labelStyle)
+              ? ElapsedText(
+                  since: s.startedAt,
+                  compact: true,
+                  style: labelStyle,
+                )
               : Text('${item.percentDone}%', style: labelStyle),
         ),
       ),

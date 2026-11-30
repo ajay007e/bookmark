@@ -25,10 +25,6 @@ class BookMetaBlock extends StatelessWidget {
       ?publisher,
     ].join(' · ');
 
-    return MetaBlock(
-      score: hasScore ? average : null,
-      outOf: 5,
-      lines: [line],
-    );
+    return MetaBlock(score: hasScore ? average : null, outOf: 5, lines: [line]);
   }
 }

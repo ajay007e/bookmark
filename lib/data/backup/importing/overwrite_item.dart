@@ -11,7 +11,11 @@ import 'row_import.dart';
 
 /// "Use backup": the backup replaces the phone.
 extension ImportOverwrite on AppDatabase {
-  Future<void> overwriteWithBackup(BackupFile f, BackupItem b, MediaItem p) async {
+  Future<void> overwriteWithBackup(
+    BackupFile f,
+    BackupItem b,
+    MediaItem p,
+  ) async {
     final series = p.type == MediaType.series;
     final isBook = p.type == MediaType.book;
     final bEps = f.episodesBySeries[b.id] ?? const <BackupEpisode>[];
@@ -26,15 +30,16 @@ extension ImportOverwrite on AppDatabase {
       final watchedAt = watched ? be?.watchedAt : null;
       if (e.watched != watched || e.watchedAt != watchedAt) {
         await (update(episodes)..where((t) => t.id.equals(e.id))).write(
-          EpisodesCompanion(watched: Value(watched), watchedAt: Value(watchedAt)),
+          EpisodesCompanion(
+            watched: Value(watched),
+            watchedAt: Value(watchedAt),
+          ),
         );
       }
     }
-    await addMissingEpisodes(
-      bEps,
-      p.id,
-      {for (final e in pEps) episodeKey(e.seasonNumber, e.episodeNumber)},
-    );
+    await addMissingEpisodes(bEps, p.id, {
+      for (final e in pEps) episodeKey(e.seasonNumber, e.episodeNumber),
+    });
 
     await (delete(watchLogs)..where((l) => l.itemId.equals(p.id))).go();
     await importWatchLogs(f, b.id, p.id);

@@ -6,9 +6,7 @@ import '../widgets/genre/all_genres_sheet.dart';
 
 /// Opens the page with everything of one genre.
 void openGenre(BuildContext context, String name) {
-  context.push(
-    Uri(path: '/genre', queryParameters: {'name': name}).toString(),
-  );
+  context.push(Uri(path: '/genre', queryParameters: {'name': name}).toString());
 }
 
 /// Shows every genre, then opens the picked one.

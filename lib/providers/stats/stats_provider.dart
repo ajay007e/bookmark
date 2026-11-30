@@ -8,30 +8,29 @@ import '../../models/stats/stats_period.dart';
 import '../../models/stats/stats_summary.dart';
 import '../../services/stats/stats_calculator.dart';
 
-
 final statsProvider = StreamProvider.family<WatchStats, StatsPeriod>(
-      (ref, period) => ref.watch(databaseProvider).watchStats(period.since),
+  (ref, period) => ref.watch(databaseProvider).watchStats(period.since),
 );
 
 final statEntriesProvider = StreamProvider.family<List<StatEntry>, StatsPeriod>(
-      (ref, period) => ref.watch(databaseProvider).watchStatEntries(period.since),
+  (ref, period) => ref.watch(databaseProvider).watchStatEntries(period.since),
 );
 
 final readEntriesProvider = StreamProvider.family<List<ReadEntry>, StatsPeriod>(
-      (ref, period) => ref.watch(databaseProvider).watchReadEntries(period.since),
+  (ref, period) => ref.watch(databaseProvider).watchReadEntries(period.since),
 );
 
 final readDaysProvider = StreamProvider<Set<DateTime>>(
-      (ref) => ref.watch(databaseProvider).watchReadDays(),
+  (ref) => ref.watch(databaseProvider).watchReadDays(),
 );
 
 final detailStatsProvider = Provider.family<AsyncValue<StatsSummary>, StatsKey>(
-      (ref, key) {
+  (ref, key) {
     final entries = ref.watch(statEntriesProvider(key.period));
 
     if (key.filter != StatsFilter.books) {
       return entries.whenData(
-            (e) => buildSummary(e, key.filter, key.period, DateTime.now()),
+        (e) => buildSummary(e, key.filter, key.period, DateTime.now()),
       );
     }
 
@@ -42,14 +41,16 @@ final detailStatsProvider = Provider.family<AsyncValue<StatsSummary>, StatsKey>(
     final r = reads.asData?.value;
     final d = days.asData?.value;
     if (e != null && r != null && d != null) {
-      return AsyncData(buildSummary(
-        e,
-        key.filter,
-        key.period,
-        DateTime.now(),
-        reads: r,
-        readDays: d,
-      ));
+      return AsyncData(
+        buildSummary(
+          e,
+          key.filter,
+          key.period,
+          DateTime.now(),
+          reads: r,
+          readDays: d,
+        ),
+      );
     }
     final error = entries.error ?? reads.error ?? days.error;
     if (error != null) return AsyncError(error, StackTrace.current);

@@ -16,10 +16,9 @@ class ListDetailPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final list = ref.watch(listProvider(id)).maybeWhen<UserList?>(
-      data: (l) => l,
-      orElse: () => null,
-    );
+    final list = ref
+        .watch(listProvider(id))
+        .maybeWhen<UserList?>(data: (l) => l, orElse: () => null);
     final items = ref.watch(listItemsProvider(id));
 
     // null happens for a moment after the list is deleted

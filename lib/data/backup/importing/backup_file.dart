@@ -29,12 +29,18 @@ class BackupFile {
   final List<BackupList> lists;
   final List<({int listId, int itemId})> entries;
 
-  late final Map<int, List<BackupEpisode>> episodesBySeries =
-  groupByKey(episodes, (e) => e.seriesId);
-  late final Map<int, List<BackupLog>> logsByItem =
-  groupByKey(logs, (l) => l.itemId);
-  late final Map<int, List<BackupReadLog>> readLogsByItem =
-  groupByKey(readLogs, (l) => l.itemId);
+  late final Map<int, List<BackupEpisode>> episodesBySeries = groupByKey(
+    episodes,
+    (e) => e.seriesId,
+  );
+  late final Map<int, List<BackupLog>> logsByItem = groupByKey(
+    logs,
+    (l) => l.itemId,
+  );
+  late final Map<int, List<BackupReadLog>> readLogsByItem = groupByKey(
+    readLogs,
+    (l) => l.itemId,
+  );
   late final Map<int, String> epKeyById = {
     for (final e in episodes) e.id: episodeKey(e.seasonNumber, e.episodeNumber),
   };
@@ -95,7 +101,10 @@ class BackupFile {
         lists: read('userLists', BackupList.new),
         entries: read(
           'listEntries',
-              (j) => (listId: requireField<int>(j, 'listId'), itemId: requireField<int>(j, 'itemId')),
+          (j) => (
+            listId: requireField<int>(j, 'listId'),
+            itemId: requireField<int>(j, 'itemId'),
+          ),
         ),
       );
     } on TypeError {

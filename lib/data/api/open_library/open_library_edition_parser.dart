@@ -4,14 +4,36 @@ typedef BookEdition = ({String? language, String? publisher, int? pages});
 const BookEdition noEdition = (language: null, publisher: null, pages: null);
 
 const _languages = {
-  'eng': 'English', 'fre': 'French', 'fra': 'French', 'ger': 'German',
-  'deu': 'German', 'spa': 'Spanish', 'ita': 'Italian', 'por': 'Portuguese',
-  'rus': 'Russian', 'jpn': 'Japanese', 'chi': 'Chinese', 'zho': 'Chinese',
-  'dut': 'Dutch', 'nld': 'Dutch', 'swe': 'Swedish', 'nor': 'Norwegian',
-  'dan': 'Danish', 'fin': 'Finnish', 'pol': 'Polish', 'tur': 'Turkish',
-  'ara': 'Arabic', 'heb': 'Hebrew', 'hin': 'Hindi', 'kor': 'Korean',
-  'lat': 'Latin', 'gre': 'Greek', 'ell': 'Greek', 'cze': 'Czech',
-  'hun': 'Hungarian', 'ukr': 'Ukrainian',
+  'eng': 'English',
+  'fre': 'French',
+  'fra': 'French',
+  'ger': 'German',
+  'deu': 'German',
+  'spa': 'Spanish',
+  'ita': 'Italian',
+  'por': 'Portuguese',
+  'rus': 'Russian',
+  'jpn': 'Japanese',
+  'chi': 'Chinese',
+  'zho': 'Chinese',
+  'dut': 'Dutch',
+  'nld': 'Dutch',
+  'swe': 'Swedish',
+  'nor': 'Norwegian',
+  'dan': 'Danish',
+  'fin': 'Finnish',
+  'pol': 'Polish',
+  'tur': 'Turkish',
+  'ara': 'Arabic',
+  'heb': 'Hebrew',
+  'hin': 'Hindi',
+  'kor': 'Korean',
+  'lat': 'Latin',
+  'gre': 'Greek',
+  'ell': 'Greek',
+  'cze': 'Czech',
+  'hun': 'Hungarian',
+  'ukr': 'Ukrainian',
 };
 
 /// Picks the most prominent English edition from an editions answer.
@@ -19,8 +41,10 @@ BookEdition openLibraryEdition(dynamic data) {
   final entries = ((data['entries'] as List?) ?? const [])
       .cast<Map<String, dynamic>>();
 
-  bool english(Map<String, dynamic> e) => ((e['languages'] as List?) ?? const [])
-      .any((l) => (l as Map)['key'] == '/languages/eng');
+  bool english(Map<String, dynamic> e) =>
+      ((e['languages'] as List?) ?? const []).any(
+        (l) => (l as Map)['key'] == '/languages/eng',
+      );
   bool hasPublisher(Map<String, dynamic> e) =>
       ((e['publishers'] as List?) ?? const []).isNotEmpty;
 

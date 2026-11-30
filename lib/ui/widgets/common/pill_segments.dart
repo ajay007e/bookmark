@@ -56,8 +56,12 @@ class PillSegments extends StatelessWidget {
                       child: AnimatedDefaultTextStyle(
                         duration: const Duration(milliseconds: 250),
                         style: base.copyWith(
-                          color: i == selected ? scheme.onPrimary : scheme.onSurfaceVariant,
-                          fontWeight: i == selected ? FontWeight.w700 : FontWeight.w500,
+                          color: i == selected
+                              ? scheme.onPrimary
+                              : scheme.onSurfaceVariant,
+                          fontWeight: i == selected
+                              ? FontWeight.w700
+                              : FontWeight.w500,
                         ),
                         child: Text(labels[i]),
                       ),

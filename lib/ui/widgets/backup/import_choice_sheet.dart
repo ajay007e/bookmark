@@ -33,7 +33,9 @@ Future<ImportChoice?> askImportChoice(
               child: Text(
                 'These are on your phone and in the backup, with different progress. '
                 'Choose what to do with them. Everything else in the backup is added.',
-                style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
+                style: text.bodyMedium?.copyWith(
+                  color: scheme.onSurfaceVariant,
+                ),
               ),
             ),
             ConflictList(conflicts: preview.conflicts),

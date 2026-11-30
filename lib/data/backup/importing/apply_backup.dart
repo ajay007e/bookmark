@@ -16,8 +16,7 @@ extension ImportApply on AppDatabase {
         final f = pv.file;
         final report = ImportReport();
         final conflictKeys = {
-          for (final c in pv.conflicts)
-            itemKey(c.item.type, c.item.externalId),
+          for (final c in pv.conflicts) itemKey(c.item.type, c.item.externalId),
         };
 
         final phone = {
@@ -60,13 +59,12 @@ extension ImportApply on AppDatabase {
   /// Adds missing lists and puts the imported titles in them.
   /// [idMap] turns ids from the backup into ids on the phone.
   Future<void> _importLists(
-      BackupFile f,
-      Map<int, int> idMap,
-      ImportReport report,
-      ) async {
+    BackupFile f,
+    Map<int, int> idMap,
+    ImportReport report,
+  ) async {
     final byName = {
-      for (final l in await select(userLists).get())
-        l.name.toLowerCase(): l.id,
+      for (final l in await select(userLists).get()) l.name.toLowerCase(): l.id,
     };
     final listIdMap = <int, int>{};
     for (final l in f.lists) {
@@ -74,7 +72,8 @@ extension ImportApply on AppDatabase {
       if (name.isEmpty) continue;
       var id = byName[name.toLowerCase()];
       if (id == null) {
-        id = await into(userLists).insert(UserListsCompanion.insert(name: name));
+        id = await into(userLists)
+            .insert(UserListsCompanion.insert(name: name));
         byName[name.toLowerCase()] = id;
         report.listsAdded++;
       }

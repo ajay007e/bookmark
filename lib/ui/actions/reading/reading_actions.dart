@@ -10,11 +10,9 @@ import '../../widgets/reading/progress/finished_dialog.dart';
 import '../../widgets/reading/progress/progress_sheet.dart';
 
 /// The page count found online, to prefill the progress sheet.
-int? _suggestedPages(WidgetRef ref, MediaItem item) =>
-    ref.read(bookInfoProvider(item.externalId)).maybeWhen<int?>(
-      data: (i) => i.pages,
-      orElse: () => null,
-    );
+int? _suggestedPages(WidgetRef ref, MediaItem item) => ref
+    .read(bookInfoProvider(item.externalId))
+    .maybeWhen<int?>(data: (i) => i.pages, orElse: () => null);
 
 /// Opens the progress sheet. Gives null when it is cancelled.
 Future<ProgressResult?> askProgress(
@@ -39,12 +37,14 @@ Future<void> startReading(
 ) async {
   final r = await askProgress(context, ref, item, starting: true);
   if (r == null) return;
-  await ref.read(databaseProvider).saveProgress(
-    item.id,
-    unit: r.unit,
-    pageCount: r.pageCount,
-    value: r.value,
-  );
+  await ref
+      .read(databaseProvider)
+      .saveProgress(
+        item.id,
+        unit: r.unit,
+        pageCount: r.pageCount,
+        value: r.value,
+      );
 }
 
 /// Asks for the new position and saves it. At the end of the book, offers to

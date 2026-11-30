@@ -19,5 +19,6 @@ class DailyCheckNotifier extends AsyncNotifier<bool> {
   }
 }
 
-final dailyCheckProvider =
-AsyncNotifierProvider<DailyCheckNotifier, bool>(DailyCheckNotifier.new);
+final dailyCheckProvider = AsyncNotifierProvider<DailyCheckNotifier, bool>(
+  DailyCheckNotifier.new,
+);

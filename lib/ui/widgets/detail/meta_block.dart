@@ -35,7 +35,10 @@ class MetaBlock extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               for (var i = 0; i < shown.length; i++)
-                Text(shown[i], style: i == 0 ? text.bodyLarge : text.bodyMedium),
+                Text(
+                  shown[i],
+                  style: i == 0 ? text.bodyLarge : text.bodyMedium,
+                ),
             ],
           ),
         ),

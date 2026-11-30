@@ -21,7 +21,10 @@ void showCreditsSheet(BuildContext context) {
               style: text.bodyMedium,
             ),
             const SizedBox(height: 12),
-            Text('Streaming data by JustWatch, via TMDB.', style: text.bodyMedium),
+            Text(
+              'Streaming data by JustWatch, via TMDB.',
+              style: text.bodyMedium,
+            ),
             const SizedBox(height: 12),
             Text('Book data: Open Library.', style: text.bodyMedium),
           ],

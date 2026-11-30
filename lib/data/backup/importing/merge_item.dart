@@ -42,9 +42,12 @@ extension ImportMerge on AppDatabase {
     await (update(mediaItems)..where((t) => t.id.equals(p.id))).write(
       MediaItemsCompanion(
         status: Value(status),
-        dropReason: Value(dropped ? (backupNewer ? b.dropReason : p.dropReason) : null),
-        droppedAtPage:
-        Value(dropped ? (backupNewer ? b.droppedAtPage : p.droppedAtPage) : null),
+        dropReason: Value(
+          dropped ? (backupNewer ? b.dropReason : p.dropReason) : null,
+        ),
+        droppedAtPage: Value(
+          dropped ? (backupNewer ? b.droppedAtPage : p.droppedAtPage) : null,
+        ),
         posterUrl: Value(fillBlank(p.posterUrl, b.posterUrl)),
         overview: Value(fillBlank(p.overview, b.overview)),
         year: Value(p.year ?? b.year),
@@ -53,21 +56,25 @@ extension ImportMerge on AppDatabase {
         ongoing: Value(ongoing),
         author: Value(fillBlank(p.author, b.author)),
         pageCount: Value(
-          backupNewer ? (b.pageCount ?? p.pageCount) : (p.pageCount ?? b.pageCount),
+          backupNewer
+              ? (b.pageCount ?? p.pageCount)
+              : (p.pageCount ?? b.pageCount),
         ),
         currentPage: isBook
             ? Value(backupNewer ? b.currentPage : p.currentPage)
             : const Value.absent(),
         progressUnit: isBook
             ? Value(
-          backupNewer
-              ? (b.progressUnit ?? p.progressUnit)
-              : (p.progressUnit ?? b.progressUnit),
-        )
+                backupNewer
+                    ? (b.progressUnit ?? p.progressUnit)
+                    : (p.progressUnit ?? b.progressUnit),
+              )
             : const Value.absent(),
         addedAt: Value(b.addedAt.isBefore(p.addedAt) ? b.addedAt : p.addedAt),
         lastActivityAt: Value(
-          b.lastActivityAt.isAfter(p.lastActivityAt) ? b.lastActivityAt : p.lastActivityAt,
+          b.lastActivityAt.isAfter(p.lastActivityAt)
+              ? b.lastActivityAt
+              : p.lastActivityAt,
         ),
       ),
     );
@@ -78,11 +85,21 @@ extension ImportMerge on AppDatabase {
         for (final e in await episodesOf(p.id))
           if (e.watched) episodeKey(e.seasonNumber, e.episodeNumber),
       };
-      await importWatchLogs(f, b.id, p.id,
-          existing: existing, allow: watchedKeys.contains);
+      await importWatchLogs(
+        f,
+        b.id,
+        p.id,
+        existing: existing,
+        allow: watchedKeys.contains,
+      );
     } else {
-      await importWatchLogs(f, b.id, p.id,
-          existing: existing, allow: (_) => status == Status.done);
+      await importWatchLogs(
+        f,
+        b.id,
+        p.id,
+        existing: existing,
+        allow: (_) => status == Status.done,
+      );
     }
 
     if (isBook && f.hasReadingLogs && status != Status.want) {

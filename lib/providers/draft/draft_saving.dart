@@ -10,5 +10,6 @@ class DraftSavingNotifier extends Notifier<bool> {
   void set(bool value) => state = value;
 }
 
-final draftSavingProvider =
-NotifierProvider<DraftSavingNotifier, bool>(DraftSavingNotifier.new);
+final draftSavingProvider = NotifierProvider<DraftSavingNotifier, bool>(
+  DraftSavingNotifier.new,
+);

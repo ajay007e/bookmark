@@ -2,7 +2,11 @@ import 'package:flutter/material.dart';
 
 /// A titled, rounded group of settings rows.
 class SettingsSection extends StatelessWidget {
-  const SettingsSection({super.key, required this.title, required this.children});
+  const SettingsSection({
+    super.key,
+    required this.title,
+    required this.children,
+  });
 
   final String title;
   final List<Widget> children;
@@ -35,7 +39,8 @@ class SettingsSection extends StatelessWidget {
             child: Column(
               children: [
                 for (var i = 0; i < children.length; i++) ...[
-                  if (i > 0) const Divider(height: 1, indent: 16, endIndent: 16),
+                  if (i > 0)
+                    const Divider(height: 1, indent: 16, endIndent: 16),
                   children[i],
                 ],
               ],

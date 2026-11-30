@@ -34,7 +34,10 @@ class SearchResultTile extends StatelessWidget {
           ? null
           : Text(r.subtitle, maxLines: 1, overflow: TextOverflow.ellipsis),
       trailing: added
-          ? const Chip(label: Text('Added'), visualDensity: VisualDensity.compact)
+          ? const Chip(
+              label: Text('Added'),
+              visualDensity: VisualDensity.compact,
+            )
           : const Icon(Icons.chevron_right),
       onTap: onTap,
     );

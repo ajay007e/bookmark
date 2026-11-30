@@ -5,19 +5,20 @@ import 'tmdb_images.dart';
 import 'tmdb_json.dart';
 
 /// The seasons listed on a series (specials are skipped).
-List<SeasonInfo> tmdbSeasons(dynamic seasons) => tmdbList(seasons)
-    .where((s) => ((s['season_number'] as num?)?.toInt() ?? 0) > 0)
-    .map(
-      (s) => SeasonInfo(
-        number: (s['season_number'] as num).toInt(),
-        overview: tmdbText(s['overview']),
-        posterUrl: tmdbPoster(s['poster_path'] as String?),
-        voteAverage: tmdbRating(s['vote_average']),
-        airDate: tmdbDate(s['air_date']),
-        episodeCount: (s['episode_count'] as num?)?.toInt() ?? 0,
-      ),
-    )
-    .toList();
+List<SeasonInfo> tmdbSeasons(dynamic seasons) =>
+    tmdbList(seasons)
+        .where((s) => ((s['season_number'] as num?)?.toInt() ?? 0) > 0)
+        .map(
+          (s) => SeasonInfo(
+            number: (s['season_number'] as num).toInt(),
+            overview: tmdbText(s['overview']),
+            posterUrl: tmdbPoster(s['poster_path'] as String?),
+            voteAverage: tmdbRating(s['vote_average']),
+            airDate: tmdbDate(s['air_date']),
+            episodeCount: (s['episode_count'] as num?)?.toInt() ?? 0,
+          ),
+        )
+        .toList();
 
 /// The details of one season, with its episodes by number.
 SeasonDetail tmdbSeasonDetail(Map<String, dynamic> data) {

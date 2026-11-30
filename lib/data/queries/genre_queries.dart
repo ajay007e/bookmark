@@ -16,15 +16,19 @@ extension GenreQueries on AppDatabase {
         final list = [
           for (final e in counts.entries) (name: e.key, count: e.value),
         ];
-        list.sort((a, b) => b.count != a.count
-            ? b.count.compareTo(a.count)
-            : a.name.compareTo(b.name));
+        list.sort(
+          (a, b) => b.count != a.count
+              ? b.count.compareTo(a.count)
+              : a.name.compareTo(b.name),
+        );
         return list;
       });
 
-  Stream<List<MediaItem>> byGenre(String genre) => (select(mediaItems)
-    ..orderBy([(t) => OrderingTerm.desc(t.lastActivityAt)]))
-      .watch()
-      .map((all) =>
-      all.where((i) => splitGenres(i.genres).contains(genre)).toList());
+  Stream<List<MediaItem>> byGenre(String genre) =>
+      (select(
+        mediaItems,
+      )..orderBy([(t) => OrderingTerm.desc(t.lastActivityAt)])).watch().map(
+        (all) =>
+            all.where((i) => splitGenres(i.genres).contains(genre)).toList(),
+      );
 }

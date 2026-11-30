@@ -78,13 +78,14 @@ class EpisodeRefresher {
     DateTime since,
     DateTime now,
   ) async {
-    final fresh = (await _db.episodesOf(series.id))
-        .where((e) => !e.watched && airedSinceLastCheck(e, since, now))
-        .toList()
-      ..sort((a, b) {
-        final s = a.seasonNumber.compareTo(b.seasonNumber);
-        return s != 0 ? s : a.episodeNumber.compareTo(b.episodeNumber);
-      });
+    final fresh =
+        (await _db.episodesOf(series.id))
+            .where((e) => !e.watched && airedSinceLastCheck(e, since, now))
+            .toList()
+          ..sort((a, b) {
+            final s = a.seasonNumber.compareTo(b.seasonNumber);
+            return s != 0 ? s : a.episodeNumber.compareTo(b.episodeNumber);
+          });
     if (fresh.isEmpty) return null;
 
     // Wide image for the notification. Never fails the series:

@@ -16,6 +16,8 @@ class ImportReport {
       if (identical > 0) '$identical already the same',
       if (listsAdded > 0) '$listsAdded new list${listsAdded == 1 ? '' : 's'}',
     ];
-    return parts.isEmpty ? 'Nothing to import.' : 'Import done: ${parts.join(', ')}.';
+    return parts.isEmpty
+        ? 'Nothing to import.'
+        : 'Import done: ${parts.join(', ')}.';
   }
 }

@@ -17,11 +17,7 @@ class HomeShell extends StatefulWidget {
 class _HomeShellState extends State<HomeShell> {
   int _index = 0;
 
-  static const _pages = <Widget>[
-    HomePage(),
-    ContentsPage(),
-    YouPage(),
-  ];
+  static const _pages = <Widget>[HomePage(), ContentsPage(), YouPage()];
 
   static const _items = <AppNavItem>[
     AppNavItem(

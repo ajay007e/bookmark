@@ -29,13 +29,8 @@ class SeasonButton extends ConsumerWidget {
 
     if (todo.isNotEmpty) {
       return FilledButton.tonalIcon(
-        onPressed: () => markEpisodes(
-          context,
-          ref,
-          series: series,
-          all: all,
-          targets: todo,
-        ),
+        onPressed: () =>
+            markEpisodes(context, ref, series: series, all: all, targets: todo),
         onLongPress: () => markSeasonNowOrEarlier(
           context,
           ref,

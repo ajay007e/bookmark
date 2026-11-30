@@ -9,10 +9,10 @@ extension HeroQueries on AppDatabase {
   Stream<List<MediaItem>> hero() {
     final query = customSelect(
       'SELECT * FROM media_items '
-          'WHERE (type = ? AND status = ?) '
-          '   OR (type = ? AND status = ?) '
-          '   OR (type = ? AND status IN (?, ?)) '
-          'ORDER BY last_activity_at DESC',
+      'WHERE (type = ? AND status = ?) '
+      '   OR (type = ? AND status = ?) '
+      '   OR (type = ? AND status IN (?, ?)) '
+      'ORDER BY last_activity_at DESC',
       variables: [
         Variable.withInt(MediaType.book.index),
         Variable.withInt(Status.inProgress.index),
@@ -44,10 +44,12 @@ extension HeroQueries on AppDatabase {
   /// Movies in Want to watch for the Home hero, newest added first.
   Stream<List<MediaItem>> wantMoviesForHero({int limit = 10}) =>
       (select(mediaItems)
-        ..where((t) =>
-        t.type.equalsValue(MediaType.movie) &
-        t.status.equalsValue(Status.want))
-        ..orderBy([(t) => OrderingTerm.desc(t.addedAt)])
-        ..limit(limit))
+            ..where(
+              (t) =>
+                  t.type.equalsValue(MediaType.movie) &
+                  t.status.equalsValue(Status.want),
+            )
+            ..orderBy([(t) => OrderingTerm.desc(t.addedAt)])
+            ..limit(limit))
           .watch();
 }

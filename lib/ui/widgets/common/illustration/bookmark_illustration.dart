@@ -68,7 +68,11 @@ class _BookmarkIllustrationState extends State<BookmarkIllustration>
               Positioned(
                 top: s * 0.02 + 8 * t,
                 right: s * 0.3,
-                child: Icon(Icons.bookmark, size: s * 0.34, color: scheme.error),
+                child: Icon(
+                  Icons.bookmark,
+                  size: s * 0.34,
+                  color: scheme.error,
+                ),
               ),
               Positioned(
                 top: s * 0.16,

@@ -58,7 +58,10 @@ class BookHeroDetails extends StatelessWidget {
         ),
         Row(
           children: [
-            Text(label, style: text.bodyMedium?.copyWith(color: Colors.white70)),
+            Text(
+              label,
+              style: text.bodyMedium?.copyWith(color: Colors.white70),
+            ),
             const Spacer(),
             HeroSessionButton(item: item),
           ],

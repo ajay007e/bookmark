@@ -21,11 +21,18 @@ part 'app_database.g.dart';
 
 /// The local SQLite database. Queries live in data/queries/.
 @DriftDatabase(
-  tables: [MediaItems, Episodes, UserLists, ListEntries, WatchLogs, ReadingLogs],
+  tables: [
+    MediaItems,
+    Episodes,
+    UserLists,
+    ListEntries,
+    WatchLogs,
+    ReadingLogs,
+  ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor])
-      : super(executor ?? driftDatabase(name: 'bookmark'));
+    : super(executor ?? driftDatabase(name: 'bookmark'));
 
   @override
   int get schemaVersion => 3;

@@ -41,11 +41,15 @@ Future<void> markWatched(
           .where((e) => !e.watched && e.hasAiredBy(now))
           .toList();
       if (todo.isEmpty) {
-        messenger.showSnackBar(SnackBar(
-          content: Text(episodes.any((e) => e.watched)
-              ? "You're up to date."
-              : 'Nothing has aired yet.'),
-        ));
+        messenger.showSnackBar(
+          SnackBar(
+            content: Text(
+              episodes.any((e) => e.watched)
+                  ? "You're up to date."
+                  : 'Nothing has aired yet.',
+            ),
+          ),
+        );
         return;
       }
       await db.setEpisodesWatched(

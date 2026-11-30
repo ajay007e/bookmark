@@ -38,7 +38,11 @@ class WatchNowSection extends ConsumerWidget {
               style: text.bodyMedium,
             )
           else ...[
-            WatchProviderGroup(label: 'Stream', providers: o.stream, onTap: open),
+            WatchProviderGroup(
+              label: 'Stream',
+              providers: o.stream,
+              onTap: open,
+            ),
             WatchProviderGroup(label: 'Free', providers: o.free, onTap: open),
             WatchProviderGroup(label: 'Rent', providers: o.rent, onTap: open),
             WatchProviderGroup(label: 'Buy', providers: o.buy, onTap: open),

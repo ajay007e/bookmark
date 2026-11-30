@@ -37,10 +37,7 @@ class BookDetailView extends ConsumerWidget {
             author: item.author,
           )),
         )
-        .maybeWhen<List<SearchResult>>(
-          data: (l) => l,
-          orElse: () => const [],
-        );
+        .maybeWhen<List<SearchResult>>(data: (l) => l, orElse: () => const []);
 
     final subjects = (loaded != null && loaded.subjects.isNotEmpty)
         ? loaded.subjects

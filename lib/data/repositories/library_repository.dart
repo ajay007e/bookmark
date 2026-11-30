@@ -34,36 +34,42 @@ class LibraryRepository {
         break;
     }
 
-    await _db.addItem(MediaItemsCompanion.insert(
-      type: r.type,
-      externalId: r.externalId,
-      title: r.title,
-      posterUrl: Value(r.posterUrl),
-      overview: Value(r.overview),
-      year: Value(r.year),
-      genres: Value(genres),
-      status: Value(status),
-      runtime: Value(runtime),
-      ongoing: Value(ongoing),
-      author: Value(r.author),
-      pageCount: Value(r.pageCount),
-      currentPage: Value(status == Status.done ? (r.pageCount ?? 0) : 0),
-    ));
+    await _db.addItem(
+      MediaItemsCompanion.insert(
+        type: r.type,
+        externalId: r.externalId,
+        title: r.title,
+        posterUrl: Value(r.posterUrl),
+        overview: Value(r.overview),
+        year: Value(r.year),
+        genres: Value(genres),
+        status: Value(status),
+        runtime: Value(runtime),
+        ongoing: Value(ongoing),
+        author: Value(r.author),
+        pageCount: Value(r.pageCount),
+        currentPage: Value(status == Status.done ? (r.pageCount ?? 0) : 0),
+      ),
+    );
 
     final id = await _db.findId(r.type, r.externalId);
     if (id == null) return;
 
     if (r.type == MediaType.series) {
-      await _db.insertEpisodes(episodes
-          .map((e) => EpisodesCompanion.insert(
-        seriesId: id,
-        seasonNumber: e.season,
-        episodeNumber: e.number,
-        title: Value(e.title),
-        airDate: Value(e.airDate),
-        runtime: Value(e.runtime),
-      ))
-          .toList());
+      await _db.insertEpisodes(
+        episodes
+            .map(
+              (e) => EpisodesCompanion.insert(
+                seriesId: id,
+                seasonNumber: e.season,
+                episodeNumber: e.number,
+                title: Value(e.title),
+                airDate: Value(e.airDate),
+                runtime: Value(e.runtime),
+              ),
+            )
+            .toList(),
+      );
 
       if (status == Status.done) {
         // Added as already watched: tick every aired episode as "earlier".

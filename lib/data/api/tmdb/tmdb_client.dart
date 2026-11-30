@@ -61,7 +61,10 @@ class TmdbClient {
 
   /// Everything the movie page shows beyond what is saved on the phone.
   /// [region] decides the streaming options, age rating and release date.
-  Future<MovieInfo> movieInfo(String id, {String region = defaultRegion}) async {
+  Future<MovieInfo> movieInfo(
+    String id, {
+    String region = defaultRegion,
+  }) async {
     final data = await _get(
       '/movie/$id',
       append: 'credits,release_dates,recommendations,watch/providers',
@@ -105,9 +108,7 @@ class TmdbClient {
 
     return SeriesDetails(
       genres: genres,
-      episodes: [
-        for (final s in seasons) ...tmdbEpisodes(s.key, s.value),
-      ],
+      episodes: [for (final s in seasons) ...tmdbEpisodes(s.key, s.value)],
       runtime: tmdbSeriesRuntime(data),
       ongoing: showIsOngoing(data['status'] as String?),
     );

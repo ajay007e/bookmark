@@ -14,8 +14,7 @@ extension StatsQueries on AppDatabase {
 
     final query = select(watchLogs).join([
       innerJoin(mediaItems, mediaItems.id.equalsExp(watchLogs.itemId)),
-    ])
-      ..where(condition);
+    ])..where(condition);
 
     return query.watch().map((rows) {
       return [
@@ -39,20 +38,23 @@ extension StatsQueries on AppDatabase {
     if (since != null) {
       query.where((l) => l.readAt.isBiggerOrEqualValue(since));
     }
-    return query.watch().map((rows) => [
-      for (final r in rows)
-        ReadEntry(readAt: r.readAt, pages: r.pages, minutes: r.minutes ?? 0),
-    ]);
+    return query.watch().map(
+      (rows) => [
+        for (final r in rows)
+          ReadEntry(readAt: r.readAt, pages: r.pages, minutes: r.minutes ?? 0),
+      ],
+    );
   }
 
-  Stream<Set<DateTime>> watchReadDays() =>
-      select(readingLogs).watch().map((rows) => {
-        for (final r in rows)
-          DateTime(r.readAt.year, r.readAt.month, r.readAt.day),
-      });
+  Stream<Set<DateTime>> watchReadDays() => select(readingLogs).watch().map(
+    (rows) => {
+      for (final r in rows)
+        DateTime(r.readAt.year, r.readAt.month, r.readAt.day),
+    },
+  );
 
-  Stream<WatchStats> watchStats(DateTime? since) =>
-      watchStatEntries(since).map((entries) {
+  Stream<WatchStats> watchStats(DateTime? since) => watchStatEntries(since)
+      .map((entries) {
         var minutes = 0;
         var movies = 0;
         var episodes = 0;
@@ -68,6 +70,11 @@ extension StatsQueries on AppDatabase {
               books++;
           }
         }
-        return (minutes: minutes, movies: movies, episodes: episodes, books: books);
+        return (
+          minutes: minutes,
+          movies: movies,
+          episodes: episodes,
+          books: books,
+        );
       });
 }

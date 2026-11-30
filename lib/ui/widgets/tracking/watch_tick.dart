@@ -74,7 +74,8 @@ class _WatchTickState extends ConsumerState<WatchTick> {
     // Series: shows the status, cannot be pressed.
     if (item.type == MediaType.series) {
       return Tooltip(
-        message: '${statusLabel(item.type, item.status)} (follows your episodes)',
+        message:
+            '${statusLabel(item.type, item.status)} (follows your episodes)',
         child: TickCircle(state: _state, size: 40),
       );
     }

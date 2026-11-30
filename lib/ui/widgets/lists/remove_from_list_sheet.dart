@@ -12,7 +12,11 @@ Future<bool> askRemoveFromList(BuildContext context, MediaItem item) async {
         mainAxisSize: MainAxisSize.min,
         children: [
           ListTile(
-            title: Text(item.title, maxLines: 1, overflow: TextOverflow.ellipsis),
+            title: Text(
+              item.title,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
           ),
           ListTile(
             leading: const Icon(Icons.remove_circle_outline),

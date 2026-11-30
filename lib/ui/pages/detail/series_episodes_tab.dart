@@ -107,10 +107,14 @@ class _SeriesEpisodesTabState extends ConsumerState<SeriesEpisodesTab> {
     final seasons = eps.map((e) => e.seasonNumber).toSet().toList()..sort();
     final last = lastWatchedEpisode(eps);
     final shown =
-        _season ?? last?.seasonNumber ?? (seasons.isEmpty ? null : seasons.first);
+        _season ??
+        last?.seasonNumber ??
+        (seasons.isEmpty ? null : seasons.first);
     final inSeason = eps.where((e) => e.seasonNumber == shown).toList();
     // The last watched episode only gets its key in the season it belongs to.
-    final targetId = (last != null && last.seasonNumber == shown) ? last.id : null;
+    final targetId = (last != null && last.seasonNumber == shown)
+        ? last.id
+        : null;
 
     // Posters, episode images, ratings and descriptions for the shown season.
     SeasonDetail? detail;

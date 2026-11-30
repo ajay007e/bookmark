@@ -33,7 +33,18 @@ List<StatBar> buildBars(
       indexOf = (d) => d.day - 1;
     case StatsPeriod.year:
       labels = const [
-        'J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D',
+        'J',
+        'F',
+        'M',
+        'A',
+        'M',
+        'J',
+        'J',
+        'A',
+        'S',
+        'O',
+        'N',
+        'D',
       ];
       indexOf = (d) => d.month - 1;
     case StatsPeriod.all:
@@ -53,5 +64,7 @@ List<StatBar> buildBars(
     final i = indexOf(p.at);
     if (i >= 0 && i < values.length) values[i] += p.value;
   }
-  return [for (var i = 0; i < labels.length; i++) StatBar(labels[i], values[i])];
+  return [
+    for (var i = 0; i < labels.length; i++) StatBar(labels[i], values[i]),
+  ];
 }

@@ -23,10 +23,7 @@ class SheetActions extends StatelessWidget {
         ),
         const SizedBox(width: 12),
         Expanded(
-          child: FilledButton(
-            onPressed: onConfirm,
-            child: Text(confirmLabel),
-          ),
+          child: FilledButton(onPressed: onConfirm, child: Text(confirmLabel)),
         ),
       ],
     );

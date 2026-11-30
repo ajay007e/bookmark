@@ -10,7 +10,9 @@ import 'records/backup_item.dart';
 extension ImportAnalysis on AppDatabase {
   Future<ImportPreview> analyzeBackup(BackupFile f) async {
     final items = await select(mediaItems).get();
-    final phoneByKey = {for (final i in items) itemKey(i.type, i.externalId): i};
+    final phoneByKey = {
+      for (final i in items) itemKey(i.type, i.externalId): i,
+    };
 
     final allEps = await select(episodes).get();
     final epsByItem = groupByKey(allEps, (e) => e.seriesId);
@@ -20,13 +22,15 @@ extension ImportAnalysis on AppDatabase {
     final logKeysByItem = <int, Set<String>>{};
     for (final l in await select(watchLogs).get()) {
       final ep = l.episodeId == null ? '-' : (epKeyById[l.episodeId] ?? '?');
-      (logKeysByItem[l.itemId] ??= {})
-          .add(watchLogKey(ep, l.watchedAt, l.counted, l.minutes));
+      (logKeysByItem[l.itemId] ??= {}).add(
+        watchLogKey(ep, l.watchedAt, l.counted, l.minutes),
+      );
     }
     final readKeysByItem = <int, Set<String>>{};
     for (final l in await select(readingLogs).get()) {
-      (readKeysByItem[l.itemId] ??= {})
-          .add(readLogKey(l.readAt, l.fromPage, l.toPage, l.minutes));
+      (readKeysByItem[l.itemId] ??= {}).add(
+        readLogKey(l.readAt, l.fromPage, l.toPage, l.minutes),
+      );
     }
 
     final newItems = <BackupItem>[];
@@ -64,13 +68,13 @@ extension ImportAnalysis on AppDatabase {
   }
 
   String? _difference(
-      BackupFile f,
-      BackupItem b,
-      MediaItem p,
-      List<Episode> pEps,
-      Set<String> pLogs,
-      Set<String> pReads,
-      ) {
+    BackupFile f,
+    BackupItem b,
+    MediaItem p,
+    List<Episode> pEps,
+    Set<String> pLogs,
+    Set<String> pReads,
+  ) {
     if (b.status != p.status) {
       return 'Phone: ${statusLabel(p.type, p.status)}, '
           'backup: ${statusLabel(b.type, b.status)}';

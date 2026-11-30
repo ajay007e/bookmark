@@ -17,7 +17,8 @@ Future<DropResult?> showDropSheet(
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
-    builder: (_) => _DropSheet(reason: reason, page: page, pageCount: pageCount),
+    builder: (_) =>
+        _DropSheet(reason: reason, page: page, pageCount: pageCount),
   );
 }
 

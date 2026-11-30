@@ -5,8 +5,6 @@ import 'api_providers.dart';
 import 'database_provider.dart';
 
 final repositoryProvider = Provider<LibraryRepository>(
-  (ref) => LibraryRepository(
-    ref.watch(databaseProvider),
-    ref.watch(tmdbProvider),
-  ),
+  (ref) =>
+      LibraryRepository(ref.watch(databaseProvider), ref.watch(tmdbProvider)),
 );

@@ -29,8 +29,7 @@ List<String> get oldAlarmChannelIds => [
 final readingAlarmChannel = AndroidNotificationChannel(
   _channelId,
   'Reading alarm',
-  description:
-      'Rings like an alarm when a reading session asks if you are still reading',
+  description: 'Rings like an alarm when a reading session asks if you are still reading',
   importance: Importance.max,
   playSound: true,
   sound: _alarmUri,

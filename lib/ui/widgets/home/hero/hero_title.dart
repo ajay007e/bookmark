@@ -11,9 +11,7 @@ class HeroTitle extends StatelessWidget {
     title,
     maxLines: 3,
     overflow: TextOverflow.ellipsis,
-    style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-      color: Colors.white,
-      fontWeight: FontWeight.bold,
-    ),
+    style: Theme.of(context).textTheme.headlineMedium
+        ?.copyWith(color: Colors.white, fontWeight: FontWeight.bold),
   );
 }

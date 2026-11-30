@@ -53,7 +53,8 @@ class _StatsCardState extends ConsumerState<StatsCard> {
               child: stats.when(
                 data: (s) => StatsCardContent(period: _period, stats: s),
                 loading: () => const Center(child: CircularProgressIndicator()),
-                error: (e, _) => Center(child: Text('Something went wrong: $e')),
+                error: (e, _) =>
+                    Center(child: Text('Something went wrong: $e')),
               ),
             ),
             Positioned(

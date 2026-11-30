@@ -69,11 +69,13 @@ Future<void> _saveAndRun(
 
   switch (action) {
     case WatchAction.addToWant:
-      messenger.showSnackBar(SnackBar(
-        content: Text(
-          'Added "${item.title}" to ${statusLabel(item.type, Status.want)}',
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(
+            'Added "${item.title}" to ${statusLabel(item.type, Status.want)}',
+          ),
         ),
-      ));
+      );
 
     case WatchAction.watching:
       await setInProgress(db, item, progress);

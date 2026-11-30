@@ -35,8 +35,7 @@ class HomePage extends ConsumerWidget {
         data: (n) => n == 0
             ? EmptyState(
                 title: 'Your Bookmark is empty',
-                message:
-                    'Search for a movie, series or book and add it to start tracking what you watch and read.',
+                message: 'Search for a movie, series or book and add it to start tracking what you watch and read.',
                 actionLabel: 'Search and add',
                 onAction: () => openSearch(context),
               )

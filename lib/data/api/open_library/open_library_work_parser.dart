@@ -26,10 +26,7 @@ String? openLibraryDescription(dynamic d) {
   var text = d is Map ? d['value'] : d;
   if (text is! String) return null;
   text = text.split(RegExp(r'\r?\n\s*-{5,}')).first;
-  text = text.replaceAllMapped(
-    RegExp(r'\[([^\]]+)\]\([^)]*\)'),
-    (m) => m[1]!,
-  );
+  text = text.replaceAllMapped(RegExp(r'\[([^\]]+)\]\([^)]*\)'), (m) => m[1]!);
   text = text.trim();
   return text.isEmpty ? null : text;
 }

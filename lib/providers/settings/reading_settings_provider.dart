@@ -14,6 +14,6 @@ class ReadingSettingsNotifier extends AsyncNotifier<ReadingSettings> {
 }
 
 final readingSettingsProvider =
-AsyncNotifierProvider<ReadingSettingsNotifier, ReadingSettings>(
-  ReadingSettingsNotifier.new,
-);
+    AsyncNotifierProvider<ReadingSettingsNotifier, ReadingSettings>(
+      ReadingSettingsNotifier.new,
+    );

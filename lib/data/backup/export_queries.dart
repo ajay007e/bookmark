@@ -7,21 +7,21 @@ String? _iso(DateTime? d) => d?.toUtc().toIso8601String();
 
 extension ExportQueries on AppDatabase {
   Future<Map<String, Object?>> exportData() async {
-    final items = await (select(mediaItems)
-      ..orderBy([(t) => OrderingTerm.asc(t.id)]))
-        .get();
-    final eps = await (select(episodes)
-      ..orderBy([(t) => OrderingTerm.asc(t.id)]))
-        .get();
-    final logs = await (select(watchLogs)
-      ..orderBy([(t) => OrderingTerm.asc(t.id)]))
-        .get();
-    final reading = await (select(readingLogs)
-      ..orderBy([(t) => OrderingTerm.asc(t.id)]))
-        .get();
-    final lists = await (select(userLists)
-      ..orderBy([(t) => OrderingTerm.asc(t.id)]))
-        .get();
+    final items = await (select(
+      mediaItems,
+    )..orderBy([(t) => OrderingTerm.asc(t.id)])).get();
+    final eps = await (select(
+      episodes,
+    )..orderBy([(t) => OrderingTerm.asc(t.id)])).get();
+    final logs = await (select(
+      watchLogs,
+    )..orderBy([(t) => OrderingTerm.asc(t.id)])).get();
+    final reading = await (select(
+      readingLogs,
+    )..orderBy([(t) => OrderingTerm.asc(t.id)])).get();
+    final lists = await (select(
+      userLists,
+    )..orderBy([(t) => OrderingTerm.asc(t.id)])).get();
     final entries = await select(listEntries).get();
 
     return {

@@ -36,8 +36,7 @@ class ListMembershipList extends ConsumerWidget {
                 value: member.contains(e.list.id),
                 title: Text(e.list.name),
                 subtitle: Text(itemCountLabel(e.count)),
-                onChanged: (v) =>
-                    db.setInList(e.list.id, item.id, v ?? false),
+                onChanged: (v) => db.setInList(e.list.id, item.id, v ?? false),
               ),
           ],
         );

@@ -58,9 +58,8 @@ class ActivityBarChart extends StatelessWidget {
                           maxLines: 1,
                           softWrap: false,
                           overflow: TextOverflow.visible,
-                          style: Theme.of(
-                            context,
-                          ).textTheme.labelSmall?.copyWith(fontSize: 10),
+                          style: Theme.of(context).textTheme.labelSmall
+                              ?.copyWith(fontSize: 10),
                         ),
                       ),
                     ),

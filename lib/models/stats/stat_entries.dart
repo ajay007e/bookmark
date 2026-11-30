@@ -27,7 +27,11 @@ class StatEntry {
 
 /// One reading log entry.
 class ReadEntry {
-  const ReadEntry({required this.readAt, required this.pages, required this.minutes});
+  const ReadEntry({
+    required this.readAt,
+    required this.pages,
+    required this.minutes,
+  });
 
   final DateTime readAt;
   final int? pages;

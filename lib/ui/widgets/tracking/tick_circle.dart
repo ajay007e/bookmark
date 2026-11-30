@@ -24,33 +24,37 @@ class TickCircle extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
 
-    final (Color border, Color fill, Color iconColor, IconData icon) =
-        switch (state) {
-          TickState.none => (
-            scheme.outline,
-            Colors.transparent,
-            scheme.outline,
-            Icons.check,
-          ),
-          TickState.active => (
-            scheme.primary,
-            Colors.transparent,
-            scheme.primary,
-            activeIcon,
-          ),
-          TickState.done => (
-            scheme.primary,
-            scheme.primary,
-            scheme.onPrimary,
-            Icons.check,
-          ),
-          TickState.dropped => (
-            scheme.error,
-            Colors.transparent,
-            scheme.error,
-            Icons.block,
-          ),
-        };
+    final (
+      Color border,
+      Color fill,
+      Color iconColor,
+      IconData icon,
+    ) = switch (state) {
+      TickState.none => (
+        scheme.outline,
+        Colors.transparent,
+        scheme.outline,
+        Icons.check,
+      ),
+      TickState.active => (
+        scheme.primary,
+        Colors.transparent,
+        scheme.primary,
+        activeIcon,
+      ),
+      TickState.done => (
+        scheme.primary,
+        scheme.primary,
+        scheme.onPrimary,
+        Icons.check,
+      ),
+      TickState.dropped => (
+        scheme.error,
+        Colors.transparent,
+        scheme.error,
+        Icons.block,
+      ),
+    };
 
     final enabled = onTap != null || onLongPress != null;
     return Opacity(

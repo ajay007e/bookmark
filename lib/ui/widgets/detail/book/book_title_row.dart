@@ -24,10 +24,7 @@ class BookTitleRow extends StatelessWidget {
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (reading) ...[
-            SessionButton(item: item),
-            const SizedBox(width: 8),
-          ],
+          if (reading) ...[SessionButton(item: item), const SizedBox(width: 8)],
           WatchTick(item: item),
         ],
       ),

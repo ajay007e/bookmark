@@ -11,8 +11,7 @@ class MediaItems extends Table {
   TextColumn get overview => text().nullable()();
   IntColumn get year => integer().nullable()();
   TextColumn get genres => text().withDefault(const Constant(''))();
-  IntColumn get status =>
-      intEnum<Status>().withDefault(const Constant(0))();
+  IntColumn get status => intEnum<Status>().withDefault(const Constant(0))();
   IntColumn get rating => integer().nullable()();
   IntColumn get runtime => integer().nullable()();
   BoolColumn get ongoing => boolean().nullable()();

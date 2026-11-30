@@ -30,7 +30,8 @@ Future<void> confirmUnwatchAll(
   final ok = await confirmDialog(
     context,
     title: 'Mark all episodes unwatched?',
-    message: 'All episodes will be unticked and removed from your watch history.',
+    message:
+        'All episodes will be unticked and removed from your watch history.',
     yes: 'Unmark',
   );
   if (ok) await db.clearSeriesProgress(item.id);

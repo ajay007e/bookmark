@@ -38,13 +38,18 @@ Future<void> startSession(
   if (current != null && current.itemId == item.id) return;
 
   if (current != null) {
-    final other = await ref.read(databaseProvider).watchItem(current.itemId).first;
+    final other = await ref
+        .read(databaseProvider)
+        .watchItem(current.itemId)
+        .first;
     if (other != null && other.status == Status.inProgress) {
-      messenger.showSnackBar(SnackBar(
-        content: Text(
-          'A session for "${current.title}" is already running. Stop it first.',
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(
+            'A session for "${current.title}" is already running. Stop it first.',
+          ),
         ),
-      ));
+      );
       return;
     }
     await notifier.end();
@@ -56,13 +61,13 @@ Future<void> startSession(
 
   messenger
     ..hideCurrentSnackBar()
-    ..showSnackBar(SnackBar(
-      content: Text(
-        exact
-            ? 'Session started. Check-in alarms will be on time.'
-            : 'Session started. Exact alarms are off, so check-ins may arrive late.',
+    ..showSnackBar(
+      SnackBar(
+        content: Text(
+          exact ? 'Session started. Check-in alarms will be on time.' : 'Session started. Exact alarms are off, so check-ins may arrive late.',
+        ),
       ),
-    ));
+    );
 }
 
 /// Asks how far the user read, then ends the session of this book.

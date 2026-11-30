@@ -6,7 +6,11 @@ import '../settings_tile.dart';
 
 /// You > Streaming: the country.
 class StreamingSection extends StatelessWidget {
-  const StreamingSection({super.key, required this.region, required this.onTap});
+  const StreamingSection({
+    super.key,
+    required this.region,
+    required this.onTap,
+  });
 
   final String region; // country code, for example "AU"
   final VoidCallback onTap;

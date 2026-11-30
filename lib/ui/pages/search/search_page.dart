@@ -103,7 +103,8 @@ class _SearchPageState extends ConsumerState<SearchPage> {
     } catch (_) {
       if (!mounted || id != _searchId) return;
       setState(() {
-        _error = 'The search failed. Check your internet connection and try again.';
+        _error =
+            'The search failed. Check your internet connection and try again.';
         _loading = false;
       });
     }
@@ -121,10 +122,12 @@ class _SearchPageState extends ConsumerState<SearchPage> {
   @override
   Widget build(BuildContext context) {
     // external id -> database id, for the items already in the library
-    final owned = ref.watch(itemsByTypeProvider(_type)).maybeWhen<Map<String, int>>(
-      data: (items) => {for (final i in items) i.externalId: i.id},
-      orElse: () => const <String, int>{},
-    );
+    final owned = ref
+        .watch(itemsByTypeProvider(_type))
+        .maybeWhen<Map<String, int>>(
+          data: (items) => {for (final i in items) i.externalId: i.id},
+          orElse: () => const <String, int>{},
+        );
 
     return Scaffold(
       appBar: AppBar(title: const Text('Add to Bookmark')),
@@ -154,7 +157,11 @@ class _SearchPageState extends ConsumerState<SearchPage> {
   Widget _body(Map<String, int> owned) {
     if (_loading) return const Center(child: CircularProgressIndicator());
     if (_error != null) {
-      return EmptyState(compact: true, title: 'Search problem', message: _error!);
+      return EmptyState(
+        compact: true,
+        title: 'Search problem',
+        message: _error!,
+      );
     }
     if (_controller.text.trim().length < 2) {
       return const EmptyState(

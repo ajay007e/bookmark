@@ -13,17 +13,17 @@ final bookInfoProvider = FutureProvider.family<BookInfo, String>(
 typedef BookKey = ({String key, String title, String? author});
 
 /// "You may also like" for a book. Waits for the book's subjects first.
-final bookSimilarProvider = FutureProvider.family<List<SearchResult>, BookKey>(
-  (ref, book) async {
-    final info = await ref.watch(bookInfoProvider(book.key).future);
-    return ref
-        .watch(openLibraryProvider)
-        .similarBooks(
-          workKey: book.key,
-          title: book.title,
-          author: book.author,
-          subjects: info.subjects,
-        );
-  },
-  retry: (count, error) => null,
-);
+final bookSimilarProvider = FutureProvider.family<List<SearchResult>, BookKey>((
+  ref,
+  book,
+) async {
+  final info = await ref.watch(bookInfoProvider(book.key).future);
+  return ref
+      .watch(openLibraryProvider)
+      .similarBooks(
+        workKey: book.key,
+        title: book.title,
+        author: book.author,
+        subjects: info.subjects,
+      );
+}, retry: (count, error) => null);

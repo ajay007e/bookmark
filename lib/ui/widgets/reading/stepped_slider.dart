@@ -19,10 +19,7 @@ class SteppedSlider extends StatelessWidget {
   Widget _step(String label, int delta) => Expanded(
     child: Padding(
       padding: const EdgeInsets.symmetric(horizontal: 3),
-      child: OutlinedButton(
-        onPressed: () => onStep(delta),
-        child: Text(label),
-      ),
+      child: OutlinedButton(onPressed: () => onStep(delta), child: Text(label)),
     ),
   );
 
