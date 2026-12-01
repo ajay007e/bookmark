@@ -124,7 +124,7 @@ class ReadingSessionNotifier extends Notifier<ReadingSessionState> {
       startedAt: now,
       lastConfirmedAt: now,
       checkInEvery: Duration(minutes: settings.checkInMinutes),
-      answerWithin: Duration(minutes: settings.answerMinutes),
+      answerWithin: Duration(seconds: settings.answerSeconds),
     );
     state = ReadingSessionState(session: s, pending: state.pending);
     await saveReadingSession(s);

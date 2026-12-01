@@ -13,7 +13,7 @@ class ReadingSession {
       minutes: ReadingSettings.defaultCheckInMinutes,
     ),
     this.answerWithin = const Duration(
-      minutes: ReadingSettings.defaultAnswerMinutes,
+      seconds: ReadingSettings.defaultAnswerSeconds,
     ),
   });
 
@@ -42,7 +42,7 @@ class ReadingSession {
     'startedAt': startedAt.millisecondsSinceEpoch,
     'lastConfirmedAt': lastConfirmedAt.millisecondsSinceEpoch,
     'checkInMinutes': checkInEvery.inMinutes,
-    'answerMinutes': answerWithin.inMinutes,
+    'answerSeconds': answerWithin.inSeconds,
   });
 
   /// Null when nothing was saved or it can't be read.
@@ -63,9 +63,9 @@ class ReadingSession {
               ReadingSettings.defaultCheckInMinutes,
         ),
         answerWithin: Duration(
-          minutes:
-              (m['answerMinutes'] as int?) ??
-              ReadingSettings.defaultAnswerMinutes,
+          seconds:
+              (m['answerSeconds'] as int?) ??
+              ReadingSettings.defaultAnswerSeconds,
         ),
       );
     } catch (_) {

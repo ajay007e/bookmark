@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/format.dart';
 import '../../../../models/reading_settings.dart';
 import '../../common/sheets/sheet_actions.dart';
-import 'minute_choice_chips.dart';
+import 'time_choice_chips.dart';
 
 /// A bottom sheet to pick the check-in timing of reading sessions.
 /// Gives null when it is cancelled.
@@ -29,7 +30,7 @@ class _ReadingTimesSheet extends StatefulWidget {
 
 class _ReadingTimesSheetState extends State<_ReadingTimesSheet> {
   late int _checkIn = widget.initial.checkInMinutes;
-  late int _answer = widget.initial.answerMinutes;
+  late int _answer = widget.initial.answerSeconds;
 
   @override
   Widget build(BuildContext context) {
@@ -45,22 +46,24 @@ class _ReadingTimesSheetState extends State<_ReadingTimesSheet> {
             Text('Check-in timing', style: text.titleLarge),
             const SizedBox(height: 4),
             Text(
-              'Applies to the next reading session. The alarm uses your phone\'s default alarm sound.',
+              'Applies to the next reading session.',
               style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
             ),
             const SizedBox(height: 20),
             Text('Check-in every', style: text.titleSmall),
             const SizedBox(height: 8),
-            MinuteChoiceChips(
+            TimeChoiceChips(
               choices: checkInChoices,
+              labelOf: minutesLabel,
               selected: _checkIn,
               onSelected: (m) => setState(() => _checkIn = m),
             ),
             const SizedBox(height: 20),
             Text('Time to answer', style: text.titleSmall),
             const SizedBox(height: 8),
-            MinuteChoiceChips(
+            TimeChoiceChips(
               choices: answerChoices,
+              labelOf: secondsLabel,
               selected: _answer,
               onSelected: (m) => setState(() => _answer = m),
             ),
@@ -70,7 +73,7 @@ class _ReadingTimesSheetState extends State<_ReadingTimesSheet> {
               onConfirm: () => Navigator.of(context).pop(
                 ReadingSettings(
                   checkInMinutes: _checkIn,
-                  answerMinutes: _answer,
+                  answerSeconds: _answer,
                 ),
               ),
             ),

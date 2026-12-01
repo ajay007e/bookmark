@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/format.dart';
-
-/// Chips to pick one number of minutes.
-class MinuteChoiceChips extends StatelessWidget {
-  const MinuteChoiceChips({
+/// Chips to pick one length of time.
+class TimeChoiceChips extends StatelessWidget {
+  const TimeChoiceChips({
     super.key,
     required this.choices,
+    required this.labelOf,
     required this.selected,
     required this.onSelected,
   });
 
   final List<int> choices;
+  final String Function(int value) labelOf;
   final int selected;
   final ValueChanged<int> onSelected;
 
@@ -21,11 +21,11 @@ class MinuteChoiceChips extends StatelessWidget {
       spacing: 8,
       runSpacing: 4,
       children: [
-        for (final m in choices)
+        for (final value in choices)
           ChoiceChip(
-            label: Text(minutesLabel(m)),
-            selected: selected == m,
-            onSelected: (_) => onSelected(m),
+            label: Text(labelOf(value)),
+            selected: selected == value,
+            onSelected: (_) => onSelected(value),
           ),
       ],
     );

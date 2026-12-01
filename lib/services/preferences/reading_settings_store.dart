@@ -15,14 +15,14 @@ Future<ReadingSettings> loadReadingSettings() async {
     checkInMinutes: checkInChoices.contains(checkIn)
         ? checkIn!
         : ReadingSettings.defaultCheckInMinutes,
-    answerMinutes: answerChoices.contains(answer)
+    answerSeconds: answerChoices.contains(answer)
         ? answer!
-        : ReadingSettings.defaultAnswerMinutes,
+        : ReadingSettings.defaultAnswerSeconds,
   );
 }
 
 Future<void> saveReadingSettings(ReadingSettings settings) async {
   final prefs = SharedPreferencesAsync();
   await prefs.setInt(_checkInKey, settings.checkInMinutes);
-  await prefs.setInt(_answerKey, settings.answerMinutes);
+  await prefs.setInt(_answerKey, settings.answerSeconds);
 }

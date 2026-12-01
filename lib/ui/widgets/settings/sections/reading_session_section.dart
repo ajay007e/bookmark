@@ -25,7 +25,7 @@ class ReadingSessionSection extends StatelessWidget {
         title: 'Check-in timing',
         subtitle:
             'Every ${minutesLabel(settings.checkInMinutes)}, '
-            '${minutesLabel(settings.answerMinutes)} to answer',
+            '${secondsLabel(settings.answerSeconds)} to answer',
         trailing: const Icon(Icons.chevron_right),
         onTap: onTap,
       ),
