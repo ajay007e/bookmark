@@ -3,15 +3,14 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 // Android keeps a channel's sound once it exists. Changing the sound or
 // vibration needs a new id, and the old id belongs in the list below.
-const _channelId = 'reading_alarm_v4';
-const _alarmUri = UriAndroidNotificationSound(
-  'content://settings/system/alarm_alert',
-);
+const _channelId = 'reading_alarm_v5';
+const _alarmSound = RawResourceAndroidNotificationSound('alarm_ring');
 
 const _oldChannels = [
   'reading_checkin_alarm',
   'reading_checkin_alarm_v2',
   'reading_alarm_v3',
+  'reading_alarm_v4',
 ];
 const _oldSounds = ['alarm', 'notification', 'silent'];
 const _oldVibrations = ['off', 'gentle', 'standard', 'strong'];
@@ -32,7 +31,7 @@ final readingAlarmChannel = AndroidNotificationChannel(
   description: 'Rings like an alarm when a reading session asks if you are still reading',
   importance: Importance.max,
   playSound: true,
-  sound: _alarmUri,
+  sound: _alarmSound,
   audioAttributesUsage: AudioAttributesUsage.alarm,
   enableVibration: true,
   vibrationPattern: _vibration(),
@@ -48,7 +47,7 @@ NotificationDetails readingAlarmDetails(DateTime at, DateTime deadline) {
       priority: Priority.max,
       category: AndroidNotificationCategory.alarm,
       audioAttributesUsage: AudioAttributesUsage.alarm,
-      sound: _alarmUri,
+      sound: _alarmSound,
       playSound: true,
       enableVibration: true,
       vibrationPattern: _vibration(),
