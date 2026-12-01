@@ -41,8 +41,39 @@ Current version: 1.0.0 (first release).
 - package_info_plus for the real app version in About
 - Data sources: TMDB (movies, series, episodes, streaming availability; free API key kept in lib/config/secrets.dart, gitignored) and Open Library (books)
 - Streaming availability comes from TMDB's watch-provider data, which is supplied by JustWatch.
-  Shown for the region chosen in You > Streaming (Australia by default, `watchRegion = 'AU'` in tmdb_client.dart
+  Shown for the region chosen in You > Streaming (Australia by default, `defaultRegion = 'AU'` in `lib/config/regions.dart`
   is only the default) with the credit line "Streaming data by JustWatch, via TMDB."
+
+## Project structure
+
+```
+lib/
+  main.dart
+  app/         app widget, router, notification taps, reading session prompts
+  ui/
+    pages/     one folder per page: shell, home, contents, detail, genre, list_detail, search, stats, you
+    widgets/   common/ (shared) and one folder per feature: backup, detail, genre, home, lists,
+               reading, search, series, settings, stats, tracking
+    actions/   what happens on a tap: dialogs and sheets, then the database
+    theme/
+  providers/   Riverpod providers, grouped by feature
+  services/    background, notifications, preferences, series, stats
+  data/        api (tmdb, open_library), database (tables), queries, repositories, backup
+  models/      plain data classes and enums
+  core/        small formatting and date helpers
+  config/      regions.dart and secrets.dart (gitignored)
+```
+
+Rules:
+
+- Imports go one way: `app → ui → providers → services → data → models → core / config`. A file imports from
+  its own layer or from layers to the right, never to the left.
+- Everything that draws on screen lives in `lib/ui/`.
+- One main class per file, and the file has the same name (`HomePage` in `home_page.dart`).
+- File name endings: `_page`, `_sheet`, `_dialog`, `_provider`. Split a file when it grows long.
+- A widget used by one feature goes in that feature's folder. A widget used by several goes in `widgets/common/`.
+- Do not rename Drift tables or columns, enum names (used in backups), preference keys, the WorkManager task
+  name or notification channel IDs: saved data and settings depend on them.
 
 ## Android setup and release
 
@@ -127,7 +158,7 @@ long press on the tick. **Unsupported options are shown disabled** (greyed, with
   - Any option saves the item first (as Want), then applies. The page then switches to the saved item
     without reloading, so scroll position and tabs stay.
   - While an unsaved series is being saved, a full-page loading spinner covers the series page
-    (`draftSavingProvider`, `lib/ui/draft_saving.dart`). The previous episode list stays on screen until
+    (`draftSavingProvider`, `lib/providers/draft/draft_saving.dart`). The previous episode list stays on screen until
     the saved list is ready, so the page never flickers or shows an empty list.
 - **Movie (saved):**
   - Want: tap = Watched (now). Menu: Watching (disabled, "Movies have no Watching status"), Watched now,
@@ -165,17 +196,16 @@ long press on the tick. **Unsupported options are shown disabled** (greyed, with
   calculated.
 - **Snackbars** with an action (such as Undo) must always close by themselves (`persist: false`, 5 seconds).
   No close button.
-- Code: `lib/ui/watch_actions.dart` (menus per type and state, actions, tap cycle),
-  `lib/ui/series_actions.dart` (episode marking, now or earlier, unsaved series),
-  `lib/ui/draft_item.dart` and `lib/ui/draft_series.dart` (unsaved items and episodes),
-  `lib/ui/draft_saving.dart` (the "saving an unsaved series" flag),
-  `lib/data/mark_queries.dart` (back to Want), `lib/ui/widgets/watch_tick.dart`,
-  `lib/ui/widgets/item_menu_button.dart`, `lib/ui/widgets/season_button.dart`, `lib/ui/widgets/episode_card.dart`.
+- Code: `lib/ui/actions/tracking/` (menus per type and state, actions, tap cycle),
+  `lib/ui/actions/series/` (episode and season marking, now or earlier, unsaved series),
+  `lib/providers/draft/` (unsaved items and episodes, the "saving an unsaved series" flag),
+  `lib/data/queries/mark_queries.dart` (back to Want), `lib/ui/widgets/tracking/` (tick, "⋮" button, menu sheet),
+  `lib/ui/widgets/series/season/season_button.dart`, `lib/ui/widgets/series/episode/episode_card.dart`.
 
 ## Reading tracking (schema 3)
 
-Code: `lib/data/reading_queries.dart` (progress logic), `lib/ui/reading_actions.dart`,
-`lib/ui/widgets/progress_sheet.dart`.
+Code: `lib/data/queries/reading_queries.dart` (progress logic), `lib/data/database/book_progress.dart`,
+`lib/ui/actions/reading/reading_actions.dart`, `lib/ui/widgets/reading/progress/`.
 
 - **Unit per book:** Pages or Percent, saved per book (`MediaItems.progressUnit`). The page count comes from the
   database (Open Library) and can be edited in the progress sheet, because the edition may differ. With no
@@ -199,11 +229,11 @@ Code: `lib/data/reading_queries.dart` (progress logic), `lib/ui/reading_actions.
 
 ## Reading session (focus timer)
 
-Code: `lib/reading/reading_session_provider.dart`, `lib/settings/reading_settings.dart`,
-`lib/settings/reading_settings_provider.dart`, `lib/ui/widgets/reading_times_sheet.dart`,
-`lib/ui/session_actions.dart`, `lib/ui/widgets/session_button.dart`,
-`lib/ui/widgets/session_card.dart` (`ElapsedText`, `HeroSessionButton`), `lib/ui/check_in_dialog.dart`,
-`lib/background/notifications.dart`, `lib/main.dart`.
+Code: `lib/providers/reading/reading_session_provider.dart`, `lib/models/reading_settings.dart`,
+`lib/providers/settings/reading_settings_provider.dart`, `lib/services/preferences/` (saved session and timing),
+`lib/services/notifications/`, `lib/app/session/` (check-in and mandatory update prompts),
+`lib/ui/actions/reading/session_actions.dart`, `lib/ui/widgets/reading/session/` (session button, elapsed time),
+`lib/ui/widgets/reading/check_in/`, `lib/ui/widgets/settings/reading_times/`, `lib/main.dart`.
 
 - **Session button:** on the book page, while the book is Reading, a round button sits beside the tick (the title
   row gives it extra width, `TitleRow.trailingWidth`). No session: a progress ring with the percentage inside.
@@ -257,7 +287,7 @@ Code: `lib/reading/reading_session_provider.dart`, `lib/settings/reading_setting
 Bottom bar (convex_bottom_bar package, `react` style, theme colours, selected icon lifted into the bump
 at normal size, icons only) with three tabs: **Home, Contents, You**. `HomeShell` keeps all three alive
 with an `IndexedStack`. Detail pages are pushed on top of the shell. The bar is in
-`lib/ui/widgets/app_nav_bar.dart`; `navBarClearance()` is a small gap because Scaffold already sizes the body.
+`lib/ui/widgets/common/navigation/app_nav_bar.dart`; `navBarClearance()` is a small gap because Scaffold already sizes the body.
 
 Top bar (`PremiumAppBar`): small letter-spaced eyebrow (today's date), large gradient title, round glass
 action buttons (`AppBarAction`).
@@ -275,7 +305,7 @@ Tapping a result opens the detail page: the saved page (`/item/:id`) if it is al
 
 Pill segments (`PillSegments`): **Movies, Series, Books, Lists**, swipeable. The "+" in the top bar opens
 search with the current type preselected (hidden on Lists). Movies, Series and Books reuse
-`MediaListScreen` (status filter chips, poster grid). Each segment keeps its filter and scroll position.
+`MediaListTab` (status filter chips, poster grid). Each segment keeps its filter and scroll position.
 
 **Lists segment**
 
@@ -302,19 +332,19 @@ One scrolling page: stats on top, then grouped settings.
 - **Appearance:** theme (System / Light / Dark) and accent colour (16 colours in one sideways row).
   Both are saved with SharedPreferencesAsync and applied to the whole app.
 - **New episodes:** "Daily check" switch, on by default, saved as `dailyCheckEnabled`
-  (`lib/settings/daily_check_provider.dart`). Turning it off cancels the workmanager task, turning it on
+  (`lib/providers/settings/daily_check_provider.dart`). Turning it off cancels the workmanager task, turning it on
   schedules it again. The worker also checks the setting before it runs. Tapping the whole row toggles it.
 - **Reading session:** one row, "Check-in timing" (for example "Every 15 minutes, 2 minutes to answer"). It opens a
   sheet with both choices, Check-in every and Time to answer, with Cancel and Save.
 - **Streaming:** "Region" row showing the country and code (for example "Australia (AU)"). Tapping it opens a
-  scrollable sheet of 46 countries with a tick on the current one (`lib/ui/widgets/region_sheet.dart`).
-  The choice is saved as `watchRegion` in SharedPreferencesAsync (`lib/settings/region_provider.dart`,
+  scrollable sheet of 46 countries with a tick on the current one (`lib/ui/widgets/settings/region/region_sheet.dart`).
+  The choice is saved as `watchRegion` in SharedPreferencesAsync (`lib/providers/settings/region_provider.dart`,
   default AU). It decides the "Watch now" options, the age rating and the release date: the chosen region
   is tried first, then the US. Open detail pages reload when it changes. Another country is added with one
-  line in the `regions` list.
+  line in the `regions` list (`lib/config/regions.dart`).
 - **Backup and data:** Export to JSON and Import from JSON (see Backup below).
 - **About:** the real semantic version, for example "1.0.0" (the build number after the `+` in pubspec.yaml is
-  not shown), read with package_info_plus (`lib/settings/app_info_provider.dart`), and a
+  not shown), read with package_info_plus (`lib/providers/settings/app_info_provider.dart`), and a
   "Credits and data sources" sheet (TMDB notice, JustWatch line, Open Library).
 
 ## Stats
@@ -334,14 +364,15 @@ One scrolling page: stats on top, then grouped settings.
   "Busiest day ... N pages". Books with no page count count for reading days, streaks, time and finished, not for
   pages (small footnote on the stats screen). The words "watch time" are never used for books.
   No reading goals and no estimated reading time.
-- Code: `lib/data/stats_queries.dart` (queries), `lib/stats/stats_models.dart` (periods, filters and all
-  the numbers), `lib/stats/stats_provider.dart` (providers), `lib/ui/stats_screen.dart`,
-  `lib/ui/widgets/stats_card.dart`. `StatsPeriod` is defined only in `stats_models.dart`.
+- Code: `lib/data/queries/stats_queries.dart` (queries), `lib/models/stats/` (periods, filters and results),
+  `lib/services/stats/` (all the numbers), `lib/providers/stats/stats_provider.dart`,
+  `lib/ui/pages/stats/stats_page.dart`, `lib/ui/widgets/stats/` (the You card; `detail/` holds the Stats page
+  widgets). `StatsPeriod` is defined only in `lib/models/stats/stats_period.dart`.
 
 ## Backup (You > Backup and data)
 
-Code: `lib/data/export_queries.dart`, `lib/data/backup_service.dart` (export),
-`lib/data/import_queries.dart`, `lib/ui/import_flow.dart` (import).
+Code: `lib/data/backup/` (`export_queries.dart`, `backup_service.dart`), `lib/data/backup/importing/` (import),
+`lib/ui/actions/export_flow.dart`, `lib/ui/actions/import_flow.dart`, `lib/ui/widgets/backup/`.
 
 - **Export:** reads every table (MediaItems with the progress unit, Episodes, WatchLogs, ReadingLogs, UserLists,
   ListEntries) and writes one JSON file named `bookmark-backup-YYYY-MM-DD.json` to the temporary folder,
@@ -377,7 +408,8 @@ Code: `lib/data/export_queries.dart`, `lib/data/backup_service.dart` (export),
 
 ## Background check and notifications
 
-Code lives in `lib/background/`.
+Code: `lib/services/background/` (worker, schedule, refresh), `lib/services/notifications/`,
+`lib/app/notification_taps.dart`.
 
 - **Schedule:** a WorkManager periodic task (`bookmark.episodeCheck`) runs about every 24 hours
   (first run after 1 hour) when the phone has a network connection. It is registered on every app
@@ -385,7 +417,7 @@ Code lives in `lib/background/`.
   case the task is cancelled. Android decides the exact time.
   On some phones (OnePlus) background activity may need to be allowed in Apps → Bookmark → Battery.
 - **Switch:** `dailyCheckEnabled` in SharedPreferencesAsync (on by default). `setDailyCheck(bool)` in
-  `background_worker.dart` saves it and schedules or cancels the task. The worker skips the run when it is off.
+  `daily_check_scheduler.dart` saves it and schedules or cancels the task. The worker skips the run when it is off.
 - **Worker isolate:** the worker runs in its own isolate. It cannot use Riverpod or the app's open
   database, so it opens its own `AppDatabase()` connection to the same file and closes it when done.
   Because of that, open screens may not refresh until reopened. The region does not affect the worker.
@@ -418,10 +450,10 @@ Code lives in `lib/background/`.
   starts the stop flow, and `checkin` just opens the app.
 - **Permission:** the Android 13+ notification permission is requested from the app on launch,
   never from the worker. Each isolate calls `initNotifications()` itself.
-- **Testing:** use the temporary `debugRewindLastCheck()` (sets the last check to 30 days ago) and
-  `runEpisodeCheckNow()` (runs the task once), both in `background_worker.dart`, before `runApp`, then
-  remove the calls. To test the reading check-in quickly, set Check-in every to 5 minutes and Time to answer to
-  1 minute in You > Reading session.
+- **Testing:** there are no test helpers in the code. When needed, add temporary ones (one sets
+  `lastEpisodeCheck` 30 days back, one runs the task once), call them before `runApp`, then remove them. To test
+  the reading check-in quickly, set Check-in every to 5 minutes and Time to answer to 1 minute in
+  You > Reading session.
 
 ## Home screen
 
@@ -439,7 +471,7 @@ Code lives in `lib/background/`.
    - **Movie in Watching:** only possible with older data (movies no longer have a Watching option).
      A tick at the end of the title marks it as watched.
    - **Movie in Want to watch:** up to 10, newest added first, subtitle "Want to watch", shown after all
-     the active items. The tick marks it watched now (`lib/data/hero_queries.dart`).
+     the active items. The tick marks it watched now (`lib/data/queries/hero_queries.dart`).
    - A series you have watched up to the last aired episode is not shown, even if it is still
      running. It comes back when new episodes are saved for it (the daily background check does
      that automatically). Tapping the rest of a card opens the item's page.
@@ -464,7 +496,8 @@ The same views are used for saved items and for items not in the library (draft 
 - "You may also like" row: tap any item to open its page (the saved page for items in the library,
   marked with a small tick; otherwise a preview page).
 - Note: the "Watch now" section (`WatchNowSection`) is currently commented out in `movie_detail_view.dart`
-  and `series_detail_view.dart`. Uncomment `WatchNowSection(options: loaded?.watch)` to show it.
+  and `series_details_tab.dart` (in `lib/ui/pages/detail/`). To show it, uncomment
+  `WatchNowSection(options: loaded?.watch)` and import `lib/ui/widgets/detail/watch_now/watch_now_section.dart`.
 
 **Movie** (top to bottom): title (year) + tick; rating ring | line 1: age rating · duration, line 2:
 release date (country) · original language · status; categories; Watch now (Stream, Free, Rent,
@@ -497,6 +530,8 @@ page-stopped-at slider with -10/-1/+1/+10 buttons. Both are optional and can be 
 Recommendations: other books by the same author plus top-rated books in one of the book's subjects.
 
 ## Data model (Drift tables, schema version 3)
+
+Tables are in `lib/data/database/tables/`, queries in `lib/data/queries/`.
 
 - MediaItems: one table for movie, series and book (type, externalId, title, posterUrl, overview, year, genres, status, rating, runtime, ongoing, author, pageCount, currentPage, progressUnit, dropReason, droppedAtPage, addedAt, lastActivityAt). Unique on (type, externalId). `rating` is unused. `runtime` is minutes (movie length or typical episode length). `ongoing` is null until known. `genres` is a comma separated text. `currentPage` is the current progress value of a book (pages or percent, depending on `progressUnit`). `progressUnit` is null until a book is tracked.
 - Episodes: seriesId, seasonNumber, episodeNumber, title, airDate, runtime, watched, watchedAt. Unique on (seriesId, seasonNumber, episodeNumber).
@@ -570,8 +605,9 @@ at display time (TMDB w780, Open Library -L).
 - [x] Reading log time after an automatic stop is the end of the session
 - [x] App size check: release APK 23.7 MB (arm64), nothing worth trimming
 - [x] Release setup: own app ID, debug app ID and name, own signing key, manifest label, launcher icon
-- [ ] Reading session timing setting (You > Reading session > Check-in timing, one sheet with both times)
-- [ ] Release 1.0.0: release build installed on the phone, library imported from the JSON backup, release test
+- [x] Reading session timing setting (You > Reading session > Check-in timing, one sheet with both times)
+- [x] Release 1.0.0: release build installed on the phone, library imported from the JSON backup, release test
       done (reading session and alarm, notification timer, import and export, daily check, region, stats),
       old `com.example.bookmark` app uninstalled
+- [ ] Modular restructure (branch `refactor/modular`): new folder structure applied in 9 groups, complete test
 - [ ] Next release: see the Next release section
