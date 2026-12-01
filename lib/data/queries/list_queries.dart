@@ -53,8 +53,9 @@ extension ListQueries on AppDatabase {
     final clean = name.trim();
     if (clean.isEmpty) return null;
     final all = await select(userLists).get();
-    if (all.any((l) => l.name.toLowerCase() == clean.toLowerCase()))
+    if (all.any((l) => l.name.toLowerCase() == clean.toLowerCase())) {
       return null;
+    }
     return into(userLists).insert(UserListsCompanion.insert(name: clean));
   }
 

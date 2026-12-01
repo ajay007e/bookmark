@@ -121,8 +121,9 @@ extension ImportRows on AppDatabase {
         phoneEp = idByKey[ek];
         if (phoneEp == null) continue;
       }
-      if (!seen.add(watchLogKey(ek, l.watchedAt, l.counted, l.minutes)))
+      if (!seen.add(watchLogKey(ek, l.watchedAt, l.counted, l.minutes))) {
         continue;
+      }
       toAdd.add(
         WatchLogsCompanion.insert(
           itemId: phoneItemId,
@@ -145,8 +146,9 @@ extension ImportRows on AppDatabase {
     final seen = {...existing};
     final toAdd = <ReadingLogsCompanion>[];
     for (final l in f.readLogsByItem[backupItemId] ?? const <BackupReadLog>[]) {
-      if (!seen.add(readLogKey(l.readAt, l.fromPage, l.toPage, l.minutes)))
+      if (!seen.add(readLogKey(l.readAt, l.fromPage, l.toPage, l.minutes))) {
         continue;
+      }
       toAdd.add(
         ReadingLogsCompanion.insert(
           itemId: phoneItemId,
