@@ -609,5 +609,5 @@ at display time (TMDB w780, Open Library -L).
 - [x] Release 1.0.0: release build installed on the phone, library imported from the JSON backup, release test
       done (reading session and alarm, notification timer, import and export, daily check, region, stats),
       old `com.example.bookmark` app uninstalled
-- [ ] Modular restructure (branch `refactor/modular`): new folder structure applied in 9 groups, complete test
+- [x] Modular restructure (branch `refactor/modular`): new folder structure applied in 9 groups, complete test
 - [ ] Next release: see the Next release section
