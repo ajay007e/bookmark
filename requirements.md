@@ -4,7 +4,7 @@
 
 Bookmark is a personal Android app for tracking books, movies and series.
 No login or accounts. All data lives in a local database on the phone.
-Current version: 1.0.0 (first release).
+Current version: 1.0.2.
 
 ## Environment
 
@@ -96,16 +96,23 @@ Rules:
     backed up outside this laptop: losing them means an update cannot install over the app.
   - Core library desugaring is enabled (`isCoreLibraryDesugaringEnabled = true` and
     `coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")`), which flutter_local_notifications needs.
+- The reading alarm sound is `android/app/src/main/res/raw/alarm_ring.ogg` (the only file in that folder besides
+  `keep.xml`). The release build keeps its name because `android.enableResourceOptimizations=false` is set in
+  `android/gradle.properties` and the release build type has `isMinifyEnabled = false` and
+  `isShrinkResources = false`. Without these the build renames it to `res/xx.ogg` and the alarm is silent. Check
+  with `unzip -l build/app/outputs/flutter-apk/app-release.apk | grep alarm_ring` (expect `res/raw/alarm_ring.ogg`).
 - The launcher icon is my own (configured).
 - Build and install (phone is arm64): `flutter clean`, `flutter build apk --release --target-platform android-arm64`,
-  `adb install build/app/outputs/flutter-apk/app-release.apk`. Release APK size: 23.7 MB.
+  `adb install -r build/app/outputs/flutter-apk/app-release.apk` (installs over the app and keeps its data).
+  Release APK size of 1.0.0: 23.7 MB.
 - A different app ID or signing key means a new app: the library moves over with Export to JSON and Import from
   JSON, and Android settings (battery Unrestricted, "Full screen notifications") must be set again.
 - On Android 14, allow "Full screen notifications" for Bookmark in Settings > Apps > Bookmark > Notifications if the
   alarm only shows as a banner. Set Bookmark's battery use to Unrestricted for on-time alarms (OnePlus: also allow
   background activity and auto-launch).
-- `flutter pub outdated` (before 1.0.0): only `cupertino_icons` (2.0.0, not used by app code) and
-  `flutter_local_notifications` (23.0.4, a major update) are behind. `workmanager` is already the latest version.
+- Before 1.0.2, newer versions existed for `flutter_local_notifications` (23.0.4, a major update),
+  `go_router` (18.1.5), `cupertino_icons` (2.0.0, not used by app code), the overridden `android_file_picker`
+  (2.2.2) and some indirect packages. `workmanager` was already the latest version. Nothing was upgraded.
 
 ## Statuses
 
@@ -247,21 +254,28 @@ Code: `lib/providers/reading/reading_session_provider.dart`, `lib/models/reading
   app. The session is saved in SharedPreferencesAsync (`readingSession`), together with its own check-in and answer
   time. Only one session runs at a time.
 - **Timing setting:** You > Reading session > Check-in timing opens one sheet with two choices: Check-in every
-  (5, 10, 15, 20, 30, 45 or 60 minutes, default 15) and Time to answer (1, 2, 3 or 5 minutes, default 2).
+  (1, 15, 30, 45 or 60 minutes, default 30) and Time to answer (10, 15, 30 or 60 seconds, default 15).
   It applies to the next session: a running session keeps the timing it started with.
-  There are no alarm sound, vibration or test settings: the alarm always uses the phone's default alarm sound and
-  volume.
+  A saved value that is no longer offered falls back to the default. The answer time is saved under the older key
+  `readingAnswerMinutes` but holds seconds; a running session stores `answerSeconds`.
+  There are no alarm sound, vibration or test settings: the alarm uses the app's own sound (`alarm_ring`) at the
+  phone's alarm volume.
 - **Check-in:** every "check-in every" the app asks "Still reading?" and the user has "time to answer" to answer.
   The check-in popup fires at the exact second (a one-shot timer).
   - App open: a red alarm-style dialog with a shrinking countdown ring, big countdown and a buzz each second.
+    The sound comes from the alarm notification below, which fires at the same moment.
     "Yes, still reading" continues, "Stop session" or running out of time stops the session.
-  - Phone locked or app in the background: an alarm notification on the channel `reading_alarm_v4`
-    ("Reading alarm", created at startup with the default alarm ringtone and alarm audio usage, insistent,
-    full-screen, vibration pattern, live countdown). It is scheduled in alarm-clock mode (exact) and
-    rings until the user answers; it is cancelled only after the answer. At the deadline a "Reading session stopped"
-    notification is shown. The alarms are rescheduled every time the app resumes.
+  - Alarm notification: on the channel `reading_alarm_v6` ("Reading alarm", created at startup with the bundled
+    sound `alarm_ring` and alarm audio usage, insistent, full-screen, vibration pattern, live countdown). It is
+    scheduled in alarm-clock mode (exact) and rings until the user answers; it is cancelled only after the answer.
+    At the deadline a "Reading session stopped" notification is shown. The alarms are rescheduled every time the
+    app resumes.
+  - Android keeps a channel's sound once it exists: changing the sound or vibration needs a new channel id, and
+    the old id goes in `_oldChannels` (`reading_alarm_channel.dart`).
   - The alarm follows the alarm volume of the phone.
-- **Automatic stop:** the time counted is up to the last confirmation. It is saved as a pending update
+- **Automatic stop:** the time counted is up to the check-in, that is the moment the "Still reading?" popup
+  appeared, whether the user taps Stop session or does not answer (so a session that stops at its first check-in
+  still counts its time). It is saved as a pending update
   (`readingPendingUpdate`, with the end time) and nothing is logged yet. The next time the app is in front of the
   user (or on launch), a **mandatory** progress sheet opens: not dismissible (no cancel, no swipe, back blocked),
   time fixed, only a "Save progress" button. Until it is saved nothing else in the app can be used.
@@ -271,7 +285,10 @@ Code: `lib/providers/reading/reading_session_provider.dart`, `lib/models/reading
 - **Manual stop** or finishing the book from the "Finished?" prompt ends the session. Marking the book Read or Did
   not complete while a session runs drops that session's minutes (stop the session first).
 - **Channels:** Reading alarm, Reading timer, Reading sessions (the stopped notice), New episodes. Older channels
-  from development builds are deleted at startup.
+  (from development builds, and `reading_alarm_v4` and `reading_alarm_v5`) are deleted at startup.
+  Android keeps notification settings per app, including the app-wide Ringtone and Vibrate switches (Settings >
+  Apps > Bookmark > Notifications). If the alarm is silent on one phone while the code is the same as on another,
+  check those switches. An app reinstall resets them, but it also deletes the library: export to JSON first.
 
 ## Input rules
 
@@ -334,7 +351,7 @@ One scrolling page: stats on top, then grouped settings.
 - **New episodes:** "Daily check" switch, on by default, saved as `dailyCheckEnabled`
   (`lib/providers/settings/daily_check_provider.dart`). Turning it off cancels the workmanager task, turning it on
   schedules it again. The worker also checks the setting before it runs. Tapping the whole row toggles it.
-- **Reading session:** one row, "Check-in timing" (for example "Every 15 minutes, 2 minutes to answer"). It opens a
+- **Reading session:** one row, "Check-in timing" (for example "Every 30 minutes, 15 seconds to answer"). It opens a
   sheet with both choices, Check-in every and Time to answer, with Cancel and Save.
 - **Streaming:** "Region" row showing the country and code (for example "Australia (AU)"). Tapping it opens a
   scrollable sheet of 46 countries with a tick on the current one (`lib/ui/widgets/settings/region/region_sheet.dart`).
@@ -343,7 +360,7 @@ One scrolling page: stats on top, then grouped settings.
   is tried first, then the US. Open detail pages reload when it changes. Another country is added with one
   line in the `regions` list (`lib/config/regions.dart`).
 - **Backup and data:** Export to JSON and Import from JSON (see Backup below).
-- **About:** the real semantic version, for example "1.0.0" (the build number after the `+` in pubspec.yaml is
+- **About:** the real semantic version, for example "1.0.2" (the build number after the `+` in pubspec.yaml is
   not shown), read with package_info_plus (`lib/providers/settings/app_info_provider.dart`), and a
   "Credits and data sources" sheet (TMDB notice, JustWatch line, Open Library).
 
@@ -452,7 +469,7 @@ Code: `lib/services/background/` (worker, schedule, refresh), `lib/services/noti
   never from the worker. Each isolate calls `initNotifications()` itself.
 - **Testing:** there are no test helpers in the code. When needed, add temporary ones (one sets
   `lastEpisodeCheck` 30 days back, one runs the task once), call them before `runApp`, then remove them. To test
-  the reading check-in quickly, set Check-in every to 5 minutes and Time to answer to 1 minute in
+  the reading check-in quickly, set Check-in every to 1 minute and Time to answer to 30 seconds in
   You > Reading session.
 
 ## Home screen
@@ -609,5 +626,8 @@ at display time (TMDB w780, Open Library -L).
 - [x] Release 1.0.0: release build installed on the phone, library imported from the JSON backup, release test
       done (reading session and alarm, notification timer, import and export, daily check, region, stats),
       old `com.example.bookmark` app uninstalled
-- [x] Modular restructure (branch `refactor/modular`): new folder structure applied in 9 groups, complete test
+- [ ] Modular restructure (branch `refactor/modular`): new folder structure applied in 9 groups, complete test
+- [ ] Reading alarm: bundled sound, time to answer in seconds, new check-in choices
+- [ ] Check-in stop counts the time up to the check-in
+- [ ] Release 1.0.2: installed over the previous version, library and settings kept, release test done
 - [ ] Next release: see the Next release section
