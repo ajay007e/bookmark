@@ -151,8 +151,8 @@ class ReadingSessionNotifier extends Notifier<ReadingSessionState> {
     final pending = PendingUpdate(
       itemId: s.itemId,
       title: s.title,
-      minutes: minutesBetween(s.startedAt, s.lastConfirmedAt),
-      endedAt: s.lastConfirmedAt,
+      minutes: minutesBetween(s.startedAt, s.checkInAt),
+      endedAt: s.checkInAt,
     );
     _stopTimer();
     state = ReadingSessionState(pending: pending);
