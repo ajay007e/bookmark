@@ -3,7 +3,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 // Android keeps a channel's sound once it exists. Changing the sound or
 // vibration needs a new id, and the old id belongs in the list below.
-const _channelId = 'reading_alarm_v5';
+const _channelId = 'reading_alarm_v6';
 const _alarmSound = RawResourceAndroidNotificationSound('alarm_ring');
 
 const _oldChannels = [
@@ -11,6 +11,7 @@ const _oldChannels = [
   'reading_checkin_alarm_v2',
   'reading_alarm_v3',
   'reading_alarm_v4',
+  'reading_alarm_v5',
 ];
 const _oldSounds = ['alarm', 'notification', 'silent'];
 const _oldVibrations = ['off', 'gentle', 'standard', 'strong'];
